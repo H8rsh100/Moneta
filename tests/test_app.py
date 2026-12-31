@@ -72,8 +72,8 @@ def test_recompute_tab_renders_the_comparison_chart():
     at = _app()
     at.run()
     assert not at.exception
-    # Trail graph + recompute comparison.
-    assert len(at.get("plotly_chart")) >= 2
+    # Trail graph + attribution composition + recompute comparison.
+    assert len(at.get("plotly_chart")) >= 3
 
 
 def test_signoff_rejects_missing_justification():

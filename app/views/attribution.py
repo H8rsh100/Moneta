@@ -2,6 +2,7 @@
 
 import streamlit as st
 
+from allocation_chart import build_allocation_chart
 from components import assumption_footer, claimant_card, inr
 from context import AppContext
 from moneta.attribution import attribute
@@ -33,6 +34,13 @@ def render(scenario: Scenario, ctx: AppContext) -> None:
         for a in report.attributions
     ]
     st.dataframe(table_rows, width="stretch", hide_index=True)
+
+    st.plotly_chart(
+        build_allocation_chart(report),
+        width="stretch",
+        theme=None,
+        config={"displaylogo": False},
+    )
 
     st.markdown(
         assumption_footer(report.assumption_footer), unsafe_allow_html=True
