@@ -36,46 +36,44 @@ def render(scenario: Scenario, ctx: AppContext) -> None:
         ctx.cap_at_hold,
     )
 
-    left, right = st.columns(2)
-    with left:
-        st.markdown(
-            f"**Before** (first {arrived} complaint"
-            f"{'s' if arrived > 1 else ''})"
-        )
-        st.dataframe(
-            [
-                {
-                    "Claimant": a.claimant,
-                    "Share": inr(a.share_paise),
-                    "Label": a.label,
-                }
-                for a in result.before.attributions
-            ],
-            width="stretch",
-            hide_index=True,
-        )
-        st.markdown(
-            assumption_footer(result.before.assumption_footer),
-            unsafe_allow_html=True,
-        )
-    with right:
-        st.markdown(f"**After** (all {n} complaints)")
-        st.dataframe(
-            [
-                {
-                    "Claimant": a.claimant,
-                    "Share": inr(a.share_paise),
-                    "Label": a.label,
-                }
-                for a in result.after.attributions
-            ],
-            width="stretch",
-            hide_index=True,
-        )
-        st.markdown(
-            assumption_footer(result.after.assumption_footer),
-            unsafe_allow_html=True,
-        )
+    st.markdown(
+        f"**Before** (first {arrived} complaint"
+        f"{'s' if arrived > 1 else ''})"
+    )
+    st.dataframe(
+        [
+            {
+                "Claimant": a.claimant,
+                "Share": inr(a.share_paise),
+                "Label": a.label,
+            }
+            for a in result.before.attributions
+        ],
+        width="stretch",
+        hide_index=True,
+    )
+    st.markdown(
+        assumption_footer(result.before.assumption_footer),
+        unsafe_allow_html=True,
+    )
+
+    st.markdown(f"**After** (all {n} complaints)")
+    st.dataframe(
+        [
+            {
+                "Claimant": a.claimant,
+                "Share": inr(a.share_paise),
+                "Label": a.label,
+            }
+            for a in result.after.attributions
+        ],
+        width="stretch",
+        hide_index=True,
+    )
+    st.markdown(
+        assumption_footer(result.after.assumption_footer),
+        unsafe_allow_html=True,
+    )
 
     if result.has_changes:
         st.info(result.summary)
