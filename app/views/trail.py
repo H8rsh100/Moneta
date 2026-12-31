@@ -4,16 +4,27 @@ import streamlit as st
 
 from components import inr
 from context import AppContext
+from graph_view import build_trail_figure
 from moneta.generator import Scenario
 
 
 def render(scenario: Scenario, ctx: AppContext) -> None:
     layers = {a.account_id: a.layer for a in scenario.accounts}
 
-    st.markdown(
-        "The transaction trail as recorded on the pool's money trail, "
-        "layer by layer."
+    st.markdown("**Money trail**")
+    st.plotly_chart(
+        build_trail_figure(scenario),
+        use_container_width=True,
+        theme=None,
+        config={"displaylogo": False},
     )
+    st.caption(
+        "Each colour follows one victim's money across layers; dashed "
+        "slate lines are outflows from the pool to cash-out accounts. "
+        "Hover any node or edge for detail. Synthetic data."
+    )
+
+    st.markdown("**Ledger**")
     trail_rows = [
         {
             "Time": tx.occurred_at.strftime("%d %b %Y, %H:%M"),

@@ -37,6 +37,13 @@ def test_attribution_tab_shows_labelled_table_and_footer():
     assert any("Mixing assumption" in c for c in captions)
 
 
+def test_trail_tab_renders_the_graph():
+    at = _app()
+    at.run()
+    assert not at.exception
+    assert len(at.get("plotly_chart")) >= 1
+
+
 def test_signoff_rejects_missing_justification():
     at = _app()
     at.run()
