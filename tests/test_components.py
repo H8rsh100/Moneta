@@ -9,6 +9,7 @@ from components import (
     consensus_status,
     decision_pill,
     delta_pill,
+    masthead,
     state_chip,
 )
 from moneta.attribution import Attribution
@@ -190,3 +191,26 @@ def test_assumption_footer_escapes_text():
     html = assumption_footer("<script>alert('x')</script>")
     assert "<script>" not in html
     assert "&lt;script&gt;" in html
+
+
+def test_masthead_states_authority_and_title():
+    """Every screen opens with the SOP reference and document title."""
+    html = masthead(
+        title="Fund attribution for Process 2 analysis",
+        subtitle="Direct attribution where reasonably possible.",
+        reference="NCRP-CFCFRMS SOP, 2 January 2026",
+    )
+    assert "moneta-masthead" in html
+    assert "NCRP-CFCFRMS SOP, 2 January 2026" in html
+    assert "Fund attribution for Process 2 analysis" in html
+    assert "Direct attribution where reasonably possible." in html
+
+
+def test_masthead_escapes_content():
+    html = masthead(
+        title="<img onerror=alert(1)>",
+        subtitle="x",
+        reference="x",
+    )
+    assert "<img" not in html
+    assert "&lt;img" in html

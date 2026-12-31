@@ -23,6 +23,7 @@ import streamlit as st
 
 import styles
 import theme
+from components import masthead
 from context import AppContext
 from moneta.attribution import Assumption
 from moneta.generator import generate
@@ -81,11 +82,17 @@ ctx = AppContext(
 )
 scenario = generate(seed=ctx.seed)
 
-st.title("Fund attribution for Process 2 analysis")
-st.caption(
-    "Multi-victim, multi-jurisdiction allocation of a held pool under "
-    "SOP paragraph 5(xiii): direct attribution where reasonably possible, "
-    "pro-rata distribution where commingled."
+st.markdown(
+    masthead(
+        title="Fund attribution for Process 2 analysis",
+        subtitle=(
+            "Multi-victim, multi-jurisdiction allocation of a held pool "
+            "under SOP paragraph 5(xiii): direct attribution where "
+            "reasonably possible, pro-rata distribution where commingled."
+        ),
+        reference="NCRP-CFCFRMS SOP, 2 January 2026",
+    ),
+    unsafe_allow_html=True,
 )
 
 # Standing guardrails: visible on every tab, not buried in a caption.

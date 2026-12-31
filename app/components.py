@@ -11,6 +11,7 @@ from theme import (
     DELTA_DOWN,
     DELTA_FLAT,
     DELTA_UP,
+    FONT_HEADINGS,
     FONT_SIZE_BASE,
     FONT_SIZE_SMALL,
     INK,
@@ -35,6 +36,53 @@ def inr(paise: int) -> str:
     """Display formatting: engine output uses 'Rs'; the UI renders the
     rupee glyph."""
     return format_inr(paise).replace("Rs ", "₹", 1)
+
+
+def masthead(title: str, subtitle: str, reference: str) -> str:
+    """The document masthead: wordmark, title, SOP reference.
+
+    Styled as the head of an official paper rather than a dashboard
+    header: serif wordmark on a navy rule, title beneath, and the SOP
+    paragraph reference set as a small-caps dateline so every screen
+    states its authority.
+    """
+    return (
+        '<header class="moneta-masthead" style="'
+        f"border-bottom:2px solid {ACCENT};"
+        f"padding-bottom:{SPACING['md']};"
+        f"margin-bottom:{SPACING['lg']};"
+        f'">'
+        '<div style="'
+        f"display:flex;align-items:baseline;"
+        f"justify-content:space-between;gap:{SPACING['lg']};"
+        f'">'
+        '<span style="'
+        f"font-family:{FONT_HEADINGS};font-weight:{WEIGHT_BOLD};"
+        f"font-size:15px;letter-spacing:0.14em;text-transform:uppercase;"
+        f"color:{ACCENT};"
+        f'">Moneta</span>'
+        '<span style="'
+        f"font-size:{FONT_SIZE_SMALL};letter-spacing:0.08em;"
+        f"text-transform:uppercase;color:{INK_MUTED};"
+        f'">'
+        f"{escape(reference)}"
+        "</span>"
+        "</div>"
+        '<h1 style="'
+        f"font-family:{FONT_HEADINGS};font-weight:{WEIGHT_BOLD};"
+        f"font-size:32px;line-height:1.15;letter-spacing:-0.015em;"
+        f"color:{INK};margin:{SPACING['md']} 0 {SPACING['xs']};"
+        f'">'
+        f"{escape(title)}"
+        "</h1>"
+        '<p style="'
+        f"color:{INK_MUTED};font-size:{FONT_SIZE_BASE};"
+        f"line-height:{LINE_HEIGHT};margin:0;"
+        f'">'
+        f"{escape(subtitle)}"
+        "</p>"
+        "</header>"
+    )
 
 
 def state_chip(label: str) -> str:
