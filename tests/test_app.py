@@ -38,6 +38,17 @@ def test_attribution_tab_shows_labelled_table_and_footer():
     assert any("Mixing assumption" in s for s in surfaces)
 
 
+def test_app_shows_standing_guardrail_banner():
+    """The decision-support disclaimer must be visible on every tab."""
+    at = _app()
+    at.run()
+    assert not at.exception
+    surfaces = [m.value for m in at.markdown]
+    banner = next(s for s in surfaces if "moneta-banner" in s)
+    assert "Decision support only" in banner
+    assert "investigating officer decides" in banner
+
+
 def test_overview_shows_the_sop_state_legend():
     """A reader must meet the attribution vocabulary before any figure."""
     at = _app()

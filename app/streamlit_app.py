@@ -18,6 +18,7 @@ if str(APP_DIR) not in sys.path:
 import streamlit as st
 
 import styles
+import theme
 from context import AppContext
 from moneta.attribution import Assumption
 from moneta.generator import generate
@@ -81,6 +82,25 @@ st.caption(
     "Multi-victim, multi-jurisdiction allocation of a held pool under "
     "SOP paragraph 5(xiii): direct attribution where reasonably possible, "
     "pro-rata distribution where commingled."
+)
+
+# Standing guardrails: visible on every tab, not buried in a caption.
+st.markdown(
+    '<div class="moneta-banner" style="'
+    f"background:{theme.STATE_PRO_RATA.bg};"
+    f"color:{theme.STATE_PRO_RATA.fg};"
+    f"border:1px solid {theme.STATE_PRO_RATA.accent};"
+    f"border-radius:{theme.RADIUS};"
+    f"padding:{theme.SPACING['md']} {theme.SPACING['lg']};"
+    f"font-size:{theme.FONT_SIZE_SMALL};"
+    f"line-height:{theme.LINE_HEIGHT};"
+    f'margin-bottom:{theme.SPACING["lg"]};">'
+    "<strong>Decision support only.</strong> Every figure below is a "
+    "suggestion carrying its SOP label and reason; the investigating "
+    "officer decides. Synthetic data — no real complaint, account or "
+    "victim data is used."
+    "</div>",
+    unsafe_allow_html=True,
 )
 
 tab_overview, tab_trail, tab_attr, tab_recompute, tab_signoff = st.tabs(
