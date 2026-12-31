@@ -17,10 +17,10 @@ from theme import (
     INK,
     INK_MUTED,
     LINE_HEIGHT,
-    PAPER,
     RADIUS,
     RADIUS_PILL,
     SPACING,
+    STAMP,
     STATE_ATTRIBUTED,
     STATE_DISPUTED,
     STATE_PRO_RATA,
@@ -36,6 +36,16 @@ def inr(paise: int) -> str:
     """Display formatting: engine output uses 'Rs'; the UI renders the
     rupee glyph."""
     return format_inr(paise).replace("Rs ", "₹", 1)
+
+
+def stamp(text: str) -> str:
+    """A crimson rubber stamp for standing notices.
+
+    Rotated, monospaced and uppercase: the visual language of an
+    official file, used only for disclaimers that must not be missed.
+    Text is HTML-escaped.
+    """
+    return f'<span class="moneta-stamp">{escape(text)}</span>'
 
 
 def masthead(title: str, subtitle: str, reference: str) -> str:
@@ -128,7 +138,7 @@ def claimant_card(share: Attribution) -> str:
     )
     return (
         '<div class="moneta-card" style="'
-        f"background:{PAPER};border:1px solid {BORDER};"
+        f"background:{SURFACE};border:1px solid {BORDER};"
         f"border-left:4px solid {tokens.accent};"
         f"border-radius:{RADIUS};padding:{SPACING['lg']};"
         f'">'
@@ -202,7 +212,7 @@ def change_card(change: ShareChange) -> str:
     )
     return (
         '<div class="moneta-card" style="'
-        f"background:{PAPER};border:1px solid {BORDER};"
+        f"background:{SURFACE};border:1px solid {BORDER};"
         f"border-left:4px solid {tokens.accent};"
         f"border-radius:{RADIUS};padding:{SPACING['lg']};"
         f'margin-bottom:{SPACING["sm"]};">'
@@ -297,7 +307,7 @@ def consensus_status(
 
     return (
         '<div class="moneta-status" style="'
-        f"background:{PAPER};border:1px solid {BORDER};"
+        f"background:{SURFACE};border:1px solid {BORDER};"
         f"border-left:4px solid {header_accent};"
         f"border-radius:{RADIUS};padding:{SPACING['lg']};"
         f'margin-bottom:{SPACING["md"]};">'

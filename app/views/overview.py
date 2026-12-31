@@ -15,7 +15,7 @@ from theme import (
     LINE_HEIGHT,
     BORDER,
     RADIUS,
-    PAPER,
+    SURFACE,
 )
 
 
@@ -33,7 +33,7 @@ def _legend() -> str:
     )
     return (
         '<div style="'
-        f"background:{PAPER};border:1px solid {BORDER};"
+        f"background:{SURFACE};border:1px solid {BORDER};"
         f"border-radius:{RADIUS};padding:{SPACING['md']} {SPACING['lg']};"
         f"color:{INK_MUTED};font-size:{FONT_SIZE_SMALL};"
         f"line-height:{LINE_HEIGHT};margin-bottom:{SPACING['lg']};"

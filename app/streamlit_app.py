@@ -23,7 +23,7 @@ import streamlit as st
 
 import styles
 import theme
-from components import masthead
+from components import masthead, stamp
 from context import AppContext
 from moneta.attribution import Assumption
 from moneta.generator import generate
@@ -51,6 +51,7 @@ ASSUMPTION_LABELS = {
 with st.sidebar:
     st.title("Moneta")
     st.caption("*Suum cuique*: to each what is theirs.")
+    st.markdown(stamp("Synthetic data only"), unsafe_allow_html=True)
     st.divider()
 
     seed = st.number_input(

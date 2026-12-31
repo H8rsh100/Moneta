@@ -16,6 +16,7 @@ from theme import (
     INK,
     INK_MUTED,
     NODE_COLOURS,
+    PAPER,
     ROUTE_PALETTE,
     SURFACE,
 )
@@ -189,8 +190,8 @@ def build_trail_figure(scenario: Scenario) -> go.Figure:
         annotations=annotations,
         showlegend=True,
         legend={"orientation": "h", "y": -0.08, "x": 0},
-        paper_bgcolor="#FFFFFF",
-        plot_bgcolor="#FFFFFF",
+        paper_bgcolor=PAPER,
+        plot_bgcolor=PAPER,
         margin={"l": 16, "r": 16, "t": 32, "b": 16},
         height=460,
         xaxis={

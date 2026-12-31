@@ -1,7 +1,10 @@
 """Token-driven stylesheet for the Moneta interface.
 
-CSS is built from :mod:`theme` tokens so the palette has exactly one source
-of truth. Inject once at application start with :func:`inject`.
+Dossier treatment: manila page stock, folder tabs for navigation, a
+crimson stamp for standing notices, monospaced ledger figures, and a
+perforated sidebar edge. Built entirely from :mod:`theme` tokens so the
+palette has exactly one source of truth. Inject once at application
+start with :func:`inject`.
 """
 
 import streamlit as st
@@ -14,6 +17,7 @@ from theme import (
     FONT_FEATURES,
     FONT_HEADINGS,
     FONT_IMPORT_URL,
+    FONT_MONO,
     FONT_STACK,
     FONT_SIZE_BASE,
     FONT_SIZE_SMALL,
@@ -22,7 +26,10 @@ from theme import (
     LINE_HEIGHT,
     PAPER,
     RADIUS,
+    RADIUS_PILL,
+    SIDEBAR,
     SPACING,
+    STAMP,
     STATE_ATTRIBUTED,
     STATE_DISPUTED,
     STATE_PRO_RATA,
@@ -36,7 +43,7 @@ def css() -> str:
     """The full stylesheet as a <style> element."""
     return f"""
 <style>
-/* Web fonts: @import must precede every other rule. */
+/* Web fonts: @import must precede every real rule. */
 @import url("{FONT_IMPORT_URL}");
 
 :root {{
@@ -47,6 +54,7 @@ def css() -> str:
     --border: {BORDER};
     --accent: {ACCENT};
     --accent-soft: {ACCENT_SOFT};
+    --stamp: {STAMP};
     --radius: {RADIUS};
     --space-sm: {SPACING["sm"]};
     --space-md: {SPACING["md"]};
@@ -59,25 +67,23 @@ def css() -> str:
     --state-disputed-fg: {STATE_DISPUTED.fg};
 }}
 
-/* Typography */
+/* Page stock */
 .stApp {{
     font-family: {FONT_STACK};
     font-size: {FONT_SIZE_BASE};
     line-height: {LINE_HEIGHT};
     color: {INK};
     font-feature-settings: {FONT_FEATURES};
+    background: {PAPER};
+}}
+[data-testid="stHeader"], [data-testid="stToolbar"] {{
+    background: {PAPER};
 }}
 .stApp h1, .stApp h2, .stApp h3 {{
     color: {INK};
     font-family: {FONT_HEADINGS};
     font-weight: {WEIGHT_BOLD};
     letter-spacing: -0.01em;
-}}
-/* The page title reads as a document heading, not a dashboard label. */
-.stApp h1 {{
-    font-size: 2.1rem;
-    line-height: 1.2;
-    letter-spacing: -0.015em;
 }}
 .stApp p, .stApp li {{
     color: {INK};
@@ -87,7 +93,77 @@ def css() -> str:
     font-size: {FONT_SIZE_SMALL};
 }}
 
-/* Headline metric cards */
+/* Watermark: a faint vertical file stamp on the page stock */
+[data-testid="stMain"]::before {{
+    content: "PROCESS 2";
+    position: fixed;
+    top: 140px;
+    right: 18px;
+    writing-mode: vertical-rl;
+    font-family: {FONT_MONO};
+    font-size: 88px;
+    font-weight: 600;
+    letter-spacing: 0.28em;
+    color: rgba(28, 25, 23, 0.045);
+    pointer-events: none;
+    z-index: -1;
+}}
+
+/* Folder tabs: navigation as manila file tabs on a shelf rule */
+[role="tablist"] {{
+    border-bottom: 2px solid {BORDER};
+    gap: {SPACING["xs"]};
+    padding-left: {SPACING["sm"]};
+}}
+[role="tab"] {{
+    position: relative;
+    z-index: 1;
+    margin-bottom: -3px;
+    background: #E7DCC8;
+    border: 1px solid {BORDER};
+    border-bottom: none;
+    border-radius: 6px 6px 0 0;
+    color: {INK_MUTED};
+    font-weight: {WEIGHT_MEDIUM};
+    font-size: {FONT_SIZE_BASE};
+    padding: {SPACING["sm"]} {SPACING["lg"]};
+    transition: color 120ms ease, background 120ms ease;
+}}
+[role="tab"]:hover {{
+    color: {INK};
+    background: #EFE6D6;
+}}
+[role="tab"][aria-selected="true"] {{
+    background: {PAPER};
+    color: {ACCENT};
+    font-weight: {WEIGHT_BOLD};
+    box-shadow: inset 0 3px 0 {ACCENT};
+}}
+[data-testid="stTabContent"], [role="tabpanel"] {{
+    background: {PAPER};
+    border: 1px solid {BORDER};
+    border-top: none;
+    border-radius: 0 0 {RADIUS} {RADIUS};
+    padding: {SPACING["lg"]};
+}}
+
+/* Standing notice: crimson rubber stamp */
+.moneta-stamp {{
+    display: inline-block;
+    font-family: {FONT_MONO};
+    font-weight: 600;
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: {STAMP};
+    border: 2px solid {STAMP};
+    border-radius: 4px;
+    padding: 4px 12px;
+    transform: rotate(-4deg);
+    opacity: 0.92;
+}}
+
+/* Headline metric cards: ledger plates */
 [data-testid="stMetric"] {{
     background: {SURFACE};
     border: {BORDER_WIDTH} solid {BORDER};
@@ -96,36 +172,15 @@ def css() -> str:
 }}
 [data-testid="stMetricValue"] {{
     color: {INK};
+    font-family: {FONT_MONO};
+    font-feature-settings: {FONT_FEATURES};
     font-weight: {WEIGHT_BOLD};
 }}
 [data-testid="stMetricLabel"] {{
     color: {INK_MUTED};
     text-transform: uppercase;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.06em;
     font-size: {FONT_SIZE_SMALL};
-}}
-
-/* Tabs: a ruled navigation bar, not default Streamlit chrome. */
-[role="tablist"] {{
-    border-bottom: {BORDER_WIDTH} solid {BORDER};
-    gap: {SPACING["xs"]};
-}}
-[role="tab"] {{
-    color: {INK_MUTED};
-    font-weight: {WEIGHT_MEDIUM};
-    font-size: {FONT_SIZE_BASE};
-    padding: {SPACING["sm"]} {SPACING["lg"]};
-    border-bottom: 2px solid transparent;
-    margin-bottom: -1px;
-    transition: color 120ms ease, border-color 120ms ease;
-}}
-[role="tab"]:hover {{
-    color: {INK};
-}}
-[role="tab"][aria-selected="true"] {{
-    color: {ACCENT};
-    border-bottom-color: {ACCENT};
-    font-weight: {WEIGHT_BOLD};
 }}
 
 /* Result cards: lift on hover to signal they are readable units. */
@@ -133,7 +188,7 @@ def css() -> str:
     transition: box-shadow 140ms ease, transform 140ms ease;
 }}
 .moneta-card:hover {{
-    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.10);
+    box-shadow: 0 4px 14px rgba(28, 25, 19, 0.12);
     transform: translateY(-1px);
 }}
 
@@ -141,23 +196,49 @@ def css() -> str:
 [data-testid="stExpander"] {{
     border: {BORDER_WIDTH} solid {BORDER};
     border-radius: {RADIUS};
-    background: {PAPER};
+    background: {SURFACE};
 }}
 
-/* Primary actions */
+/* Buttons: stamped labels */
+.stButton > button, .stFormSubmitButton > button {{
+    font-family: {FONT_MONO};
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    border-radius: {RADIUS};
+}}
 .stButton > button[kind="primary"],
 .stFormSubmitButton > button[kind="primary"] {{
     background: {ACCENT};
     border: {ACCENT};
-    color: {PAPER};
-    border-radius: {RADIUS};
+    color: {SURFACE};
     font-weight: {WEIGHT_MEDIUM};
 }}
-
-/* Sidebar: brand wordmark and quiet controls. */
-[data-testid="stSidebar"] {{
+.stButton > button[kind="secondary"],
+.stFormSubmitButton > button[kind="secondary"] {{
     background: {SURFACE};
-    border-right: {BORDER_WIDTH} solid {BORDER};
+    border: {BORDER_WIDTH} solid {BORDER};
+    color: {INK};
+}}
+
+/* Inputs: written on fresh sheets */
+[data-testid="stTextInput"] input,
+[data-testid="stNumberInput"] input,
+[data-testid="stTextArea"] textarea {{
+    background: {SURFACE};
+    border: {BORDER_WIDTH} solid {BORDER};
+    border-radius: {RADIUS};
+    color: {INK};
+}}
+[data-testid="stSidebar"] label {{
+    font-weight: {WEIGHT_MEDIUM};
+    color: {INK};
+}}
+
+/* Sidebar: folder stock with a perforated tear edge */
+[data-testid="stSidebar"] {{
+    background: {SIDEBAR};
+    border-right: 2px dashed {BORDER};
 }}
 [data-testid="stSidebar"] h1 {{
     font-family: {FONT_HEADINGS};
@@ -168,10 +249,6 @@ def css() -> str:
 }}
 [data-testid="stSidebar"] [data-testid="stCaption"] {{
     color: {INK_MUTED};
-}}
-[data-testid="stSidebar"] label {{
-    font-weight: {WEIGHT_MEDIUM};
-    color: {INK};
 }}
 
 /* Dividers */
@@ -201,7 +278,8 @@ def css() -> str:
 /* Accessibility: high-contrast forced-colours mode: restore the
    borders that component backgrounds would otherwise hide. */
 @media (forced-colors: active) {{
-    .moneta-card, .moneta-status, .moneta-footer, .moneta-banner {{
+    .moneta-card, .moneta-status, .moneta-footer, .moneta-banner,
+    .moneta-stamp {{
         border: 1px solid CanvasText;
     }}
 }}

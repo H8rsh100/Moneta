@@ -1,36 +1,31 @@
 """Design tokens for the Moneta interface.
 
-A single source of truth for colour, typography, spacing and radius. Views
-and components must reference these tokens rather than literal values, so
-the palette can be re-tuned in one place.
-
-Palette intent: formal and government-facing. Deep navy for authority,
-slate for text, and three semantic state colours that map to the SOP's own
-vocabulary (reasonably attributed, commingled → pro-rata, disputed).
-Every foreground/background pair is validated for WCAG AA contrast by
-``tests/test_theme.py``.
+Palette concept: an official case dossier. Warm manila page stock for the
+page, oxide-black ink for text, oxblood for authority, and a crimson
+stamp colour for standing notices. The three semantic state colours map
+to the SOP's own vocabulary (reasonably attributed / commingled ->
+pro-rata / disputed). Every foreground/background pair is validated for
+WCAG AA contrast by ``tests/test_theme.py``.
 """
 
 from dataclasses import dataclass
 
-# --------------------------------------------------------------------------
 # Colour: neutrals
-# --------------------------------------------------------------------------
-INK = "#0F172A"  # primary text
-INK_MUTED = "#475569"  # secondary text
-PAPER = "#FFFFFF"  # page surface
-SURFACE = "#F8FAFC"  # raised surface / table header
-BORDER = "#E2E8F0"  # hairlines
+INK = "#1C1917"  # primary text: oxide black
+INK_MUTED = "#57534E"  # secondary text: warm stone
+PAPER = "#F3EDE3"  # page stock: manila
+SURFACE = "#FBF8F2"  # raised card: fresh sheet
+SIDEBAR = "#EAE1D2"  # folder stock: darker manila
+BORDER = "#D6CBB8"  # hairline: aged edge
 
-# --------------------------------------------------------------------------
 # Colour: brand
-# --------------------------------------------------------------------------
-ACCENT = "#1E3A8A"  # deep navy: links, focus, primary actions
-ACCENT_SOFT = "#E0E7FF"  # accent wash for selected states
+ACCENT = "#7C2D12"  # oxblood: links, focus, primary actions
+ACCENT_SOFT = "#F0E1D2"  # oxblood wash
 
-# --------------------------------------------------------------------------
+# Colour: stamp crimson, for standing notices
+STAMP = "#9F1239"
+
 # Colour: semantic states (SOP vocabulary)
-# --------------------------------------------------------------------------
 @dataclass(frozen=True)
 class StateTokens:
     """Colour pair for one attribution state, plus its display label."""
@@ -66,7 +61,7 @@ STATE_DISPUTED = StateTokens(
     accent="#B91C1C",
 )
 
-# Engine labels (moneta.attribution) → state tokens. Unknown labels fall
+# Engine labels (moneta.attribution) -> state tokens. Unknown labels fall
 # back to the disputed treatment so a new label can never render bare.
 STATE_BY_ENGINE_LABEL: dict[str, StateTokens] = {
     "reasonably attributed": STATE_ATTRIBUTED,
@@ -77,6 +72,27 @@ STATE_BY_ENGINE_LABEL: dict[str, StateTokens] = {
 DELTA_UP = StateTokens(key="delta-up", label="Increase", fg="#14532D", bg="#DCFCE7", accent="#15803D")
 DELTA_DOWN = StateTokens(key="delta-down", label="Decrease", fg="#7F1D1D", bg="#FEE2E2", accent="#B91C1C")
 DELTA_FLAT = StateTokens(key="delta-flat", label="Unchanged", fg="#334155", bg="#F1F5F9", accent="#64748B")
+
+
+def _normalise(label: str) -> str:
+    """Lowercase and normalise typographic dashes for label lookup."""
+    return label.strip().lower().replace("\u2014", "-").replace("\u2013", "-")
+
+
+def is_known_label(label: str) -> bool:
+    """Whether the palette has explicit tokens for this engine label."""
+    return _normalise(label) in STATE_BY_ENGINE_LABEL
+
+
+def state_for_label(label: str) -> StateTokens:
+    """Map an engine attribution label to its state tokens.
+
+    Unknown labels render with the disputed treatment: a label we do not
+    recognise must never appear unstyled. Any typographic dash variant
+    of the label matches alike.
+    """
+    return STATE_BY_ENGINE_LABEL.get(_normalise(label), STATE_DISPUTED)
+
 
 # Categorical palette for victim money routes in the trail graph. Each
 # colour is dark enough (>= 3:1 against paper) to read as a line, and the
@@ -101,40 +117,12 @@ NODE_COLOURS: dict[str, str] = {
     "cashout": "#64748B",
 }
 
-
-def _normalise(label: str) -> str:
-    """Lowercase and normalise typographic dashes for label lookup."""
-    return label.strip().lower().replace("\u2014", "-").replace("\u2013", "-")
-
-
-def is_known_label(label: str) -> bool:
-    """Whether the palette has explicit tokens for this engine label."""
-    return _normalise(label) in STATE_BY_ENGINE_LABEL
-
-
-def state_for_label(label: str) -> StateTokens:
-    """Map an engine attribution label to its state tokens.
-
-    Unknown labels render with the disputed treatment: a label we do not
-    recognise must never appear unstyled. Typographic dashes are normalised
-    so any typographic dash variant of the label matches alike.
-    """
-    return STATE_BY_ENGINE_LABEL.get(_normalise(label), STATE_DISPUTED)
-
-
-# --------------------------------------------------------------------------
-# Typography
-#
-# Two web fonts, loaded by ``styles.font_imports``:
-#   - Source Serif 4 for headings: the authority of a printed government
-#     order; a serif signals "document", not "dashboard".
-#   - Source Sans 3 for everything else: a humanist sans designed for
-#     interfaces and dense tables, with true tabular figures for money.
-# Fallbacks are real installed faces, not bare "sans-serif".
-# --------------------------------------------------------------------------
+# Typography: Source Serif 4 for headings (the authority of a printed
+# order), Source Sans 3 for text, IBM Plex Mono for figures so money
+# columns align as in a ledger. Fallbacks are real installed faces.
 FONT_STACK = '"Source Sans 3", "Segoe UI", system-ui, sans-serif'
 FONT_HEADINGS = '"Source Serif 4", "Georgia", "Times New Roman", serif'
-FONT_MONO = '"Cascadia Mono", "Consolas", "SF Mono", monospace'
+FONT_MONO = '"IBM Plex Mono", "Cascadia Mono", "Consolas", monospace'
 FONT_SIZE_BASE = "16px"
 FONT_SIZE_SMALL = "13.5px"
 LINE_HEIGHT = "1.6"
@@ -147,14 +135,13 @@ FONT_FEATURES = '"tnum" 1, "lnum" 1'
 # Web-font stylesheet (Google Fonts, display=swap so text never hides).
 FONT_IMPORT_URL = (
     "https://fonts.googleapis.com/css2?"
-    "family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400"
+    "family=IBM+Plex+Mono:wght@500;600"
+    "&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400"
     "&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700"
     "&display=swap"
 )
 
-# --------------------------------------------------------------------------
 # Spacing & shape
-# --------------------------------------------------------------------------
 SPACING = {
     "xs": "4px",
     "sm": "8px",
@@ -167,9 +154,8 @@ RADIUS = "8px"
 RADIUS_PILL = "999px"
 BORDER_WIDTH = "1px"
 
-# --------------------------------------------------------------------------
+
 # WCAG contrast helpers (used by the token test)
-# --------------------------------------------------------------------------
 def _srgb_to_linear(channel: int) -> float:
     c = channel / 255
     return c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4
