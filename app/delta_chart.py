@@ -89,7 +89,7 @@ def build_share_comparison(result: RecomputeResult) -> go.Figure:
         bargap=0.35,
         paper_bgcolor=PAPER,
         plot_bgcolor=PAPER,
-        margin={"l": 16, "r": 16, "t": 40, "b": 16},
+        margin={"l": 64, "r": 16, "t": 40, "b": 16},
         height=380,
         legend={"orientation": "h", "y": 1.06, "x": 0},
         annotations=annotations,
@@ -102,7 +102,7 @@ def build_share_comparison(result: RecomputeResult) -> go.Figure:
         yaxis={
             "title": {"text": "Suggested share (₹)"},
             "showticklabels": False,
-            "gridcolor": "#EEF2F7",
+            "gridcolor": "#E6DCC9",
             "zeroline": False,
             "fixedrange": True,
         },

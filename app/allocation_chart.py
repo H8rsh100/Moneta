@@ -57,7 +57,7 @@ def build_allocation_chart(report: AttributionReport) -> go.Figure:
         font={"family": FONT_STACK, "color": INK},
         paper_bgcolor=PAPER,
         plot_bgcolor=PAPER,
-        margin={"l": 16, "r": 16, "t": 16, "b": 16},
+        margin={"l": 104, "r": 16, "t": 16, "b": 16},
         height=max(220, 60 * len(claimants) + 80),
         showlegend=False,
         bargap=0.4,

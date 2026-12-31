@@ -48,3 +48,9 @@ def test_annotation_lists_the_states_shown():
     note = fig.layout.annotations[0]["text"]
     assert "Bar colour" in note
     assert "Commingled - pro-rata" in note
+
+
+def test_left_margin_fits_the_claimant_labels():
+    """The y axis carries claimant names; a tight margin clips them."""
+    fig = build_allocation_chart(_report())
+    assert fig.layout.margin.l >= 90
