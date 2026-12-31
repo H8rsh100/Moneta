@@ -163,6 +163,23 @@ def css() -> str:
     opacity: 0.92;
 }}
 
+/* Microprinting rule: banknote texture under the masthead */
+.moneta-microtext {{
+    font-family: {FONT_MONO};
+    font-size: 5.5px;
+    line-height: 1;
+    letter-spacing: 0.42em;
+    text-transform: uppercase;
+    color: {INK_MUTED};
+    opacity: 0.55;
+    white-space: nowrap;
+    overflow: hidden;
+    user-select: none;
+    margin-top: {SPACING["md"]};
+    padding-top: {SPACING["xs"]};
+    border-top: 1px solid {BORDER};
+}}
+
 /* Headline metric cards: ledger plates */
 [data-testid="stMetric"] {{
     background: {SURFACE};

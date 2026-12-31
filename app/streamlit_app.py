@@ -92,6 +92,7 @@ st.markdown(
             "reasonably possible, pro-rata distribution where commingled."
         ),
         reference="NCRP-CFCFRMS SOP, 2 January 2026",
+        seed=seed,
     ),
     unsafe_allow_html=True,
 )

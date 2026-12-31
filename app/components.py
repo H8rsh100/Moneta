@@ -5,6 +5,7 @@ from html import escape
 from moneta.attribution import Attribution
 from moneta.money import format_inr
 from moneta.recompute import ShareChange
+from security_print import guilloche_rosette, microtext, serial_number
 from theme import (
     ACCENT,
     BORDER,
@@ -12,6 +13,7 @@ from theme import (
     DELTA_FLAT,
     DELTA_UP,
     FONT_HEADINGS,
+    FONT_MONO,
     FONT_SIZE_BASE,
     FONT_SIZE_SMALL,
     INK,
@@ -48,51 +50,81 @@ def stamp(text: str) -> str:
     return f'<span class="moneta-stamp">{escape(text)}</span>'
 
 
-def masthead(title: str, subtitle: str, reference: str) -> str:
-    """The document masthead: wordmark, title, SOP reference.
+def masthead(title: str, subtitle: str, reference: str,
+             seed: int | None = None) -> str:
+    """The document masthead: wordmark, title, SOP reference, serial.
 
-    Styled as the head of an official paper rather than a dashboard
-    header: serif wordmark on a navy rule, title beneath, and the SOP
-    paragraph reference set as a small-caps dateline so every screen
-    states its authority.
+    Styled as the head of an engraved certificate: a guilloche rosette
+    at the right, the SOP reference as a small-caps dateline, a
+    scenario serial so any screenshot traces back to its seed, and a
+    microprinting rule closing the block.
     """
-    return (
-        '<header class="moneta-masthead" style="'
-        f"border-bottom:2px solid {ACCENT};"
-        f"padding-bottom:{SPACING['md']};"
-        f"margin-bottom:{SPACING['lg']};"
-        f'">'
-        '<div style="'
-        f"display:flex;align-items:baseline;"
-        f"justify-content:space-between;gap:{SPACING['lg']};"
-        f'">'
-        '<span style="'
-        f"font-family:{FONT_HEADINGS};font-weight:{WEIGHT_BOLD};"
-        f"font-size:15px;letter-spacing:0.14em;text-transform:uppercase;"
-        f"color:{ACCENT};"
-        f'">Moneta</span>'
+    serial = ""
+    if seed is not None:
+        serial = (
+            f'<span style="'
+            f"font-family:{FONT_MONO};font-size:{FONT_SIZE_SMALL};"
+            f"letter-spacing:0.1em;color:{INK_MUTED};"
+            f'">{escape(serial_number(seed))}</span>'
+        )
+    dateline = (
         '<span style="'
         f"font-size:{FONT_SIZE_SMALL};letter-spacing:0.08em;"
         f"text-transform:uppercase;color:{INK_MUTED};"
         f'">'
         f"{escape(reference)}"
         "</span>"
-        "</div>"
+        + serial
+    )
+    rosette = (
+        '<div aria-hidden="true" style="'
+        f"flex:0 0 auto;line-height:0;margin-top:{SPACING['xs']};"
+        f'">'
+        + guilloche_rosette(size=120, rings=4, colour=ACCENT)
+        + "</div>"
+    )
+    parts = [
+        '<header class="moneta-masthead" style="'
+        f"border-bottom:2px solid {ACCENT};"
+        f"padding-bottom:{SPACING['md']};"
+        f"margin-bottom:{SPACING['lg']};"
+        f'">',
+        '<div style="'
+        f"display:flex;align-items:flex-start;"
+        f"justify-content:space-between;gap:{SPACING['lg']};"
+        f'">',
+        '<div style="flex:1;min-width:0;">',
+        '<div style="'
+        f"display:flex;align-items:baseline;flex-wrap:wrap;"
+        f"gap:{SPACING['lg']};"
+        f'">',
+        '<span style="'
+        f"font-family:{FONT_HEADINGS};font-weight:{WEIGHT_BOLD};"
+        f"font-size:15px;letter-spacing:0.14em;text-transform:uppercase;"
+        f"color:{ACCENT};"
+        f'">Moneta</span>',
+        dateline,
+        "</div>",
         '<h1 style="'
         f"font-family:{FONT_HEADINGS};font-weight:{WEIGHT_BOLD};"
         f"font-size:32px;line-height:1.15;letter-spacing:-0.015em;"
         f"color:{INK};margin:{SPACING['md']} 0 {SPACING['xs']};"
-        f'">'
-        f"{escape(title)}"
-        "</h1>"
+        f'">',
+        escape(title),
+        "</h1>",
         '<p style="'
         f"color:{INK_MUTED};font-size:{FONT_SIZE_BASE};"
         f"line-height:{LINE_HEIGHT};margin:0;"
-        f'">'
-        f"{escape(subtitle)}"
-        "</p>"
-        "</header>"
-    )
+        f'">',
+        escape(subtitle),
+        "</p>",
+        "</div>",
+        rosette,
+        "</div>",
+        microtext(),
+        "</header>",
+    ]
+    return "".join(parts)
 
 
 def state_chip(label: str) -> str:

@@ -214,3 +214,19 @@ def test_masthead_escapes_content():
     )
     assert "<img" not in html
     assert "&lt;img" in html
+
+
+def test_masthead_engraves_rosette_and_serial():
+    """Security print: guilloche, serial and microtext on every screen."""
+    html = masthead(
+        title="T", subtitle="S", reference="R", seed=42
+    )
+    assert "<svg" in html  # guilloche rosette
+    assert "<polyline" in html
+    assert "MONETA/P2/00042" in html  # serial traces the screenshot
+    assert "moneta-microtext" in html  # microprinting rule
+
+
+def test_masthead_without_seed_omits_serial():
+    html = masthead(title="T", subtitle="S", reference="R")
+    assert "File No." not in html
