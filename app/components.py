@@ -2,10 +2,21 @@
 
 from html import escape
 
+from moneta.attribution import Attribution
 from moneta.money import format_inr
 from theme import (
+    BORDER,
+    FONT_SIZE_BASE,
     FONT_SIZE_SMALL,
+    INK,
+    INK_MUTED,
+    LINE_HEIGHT,
+    PAPER,
+    RADIUS,
     RADIUS_PILL,
+    SPACING,
+    STATE_DISPUTED,
+    WEIGHT_BOLD,
     WEIGHT_MEDIUM,
     is_known_label,
     state_for_label,
@@ -40,4 +51,54 @@ def state_chip(label: str) -> str:
         'white-space:nowrap;">'
         f"{escape(display)}"
         "</span>"
+    )
+
+
+def claimant_card(share: Attribution) -> str:
+    """Render one claimant's full result as a card.
+
+    The share never appears bare: it sits beside its SOP label chip, above
+    the reason string, with any caveats as visible notes.
+    """
+    tokens = state_for_label(share.label)
+    note_html = "".join(
+        '<div style="'
+        f"background:{STATE_DISPUTED.bg};color:{STATE_DISPUTED.fg};"
+        f"border:1px solid {STATE_DISPUTED.accent};"
+        f"border-radius:{RADIUS};padding:{SPACING['sm']} {SPACING['md']};"
+        f"font-size:{FONT_SIZE_SMALL};margin-top:{SPACING['sm']};"
+        f'">{escape(note)}</div>'
+        for note in share.notes
+    )
+    return (
+        '<div class="moneta-card" style="'
+        f"background:{PAPER};border:1px solid {BORDER};"
+        f"border-left:4px solid {tokens.accent};"
+        f"border-radius:{RADIUS};padding:{SPACING['lg']};"
+        f'">'
+        '<div style="'
+        "display:flex;justify-content:space-between;"
+        f"align-items:center;gap:{SPACING['sm']};margin-bottom:{SPACING['sm']};"
+        f'">'
+        f'<strong style="color:{INK};font-size:{FONT_SIZE_BASE};">'
+        f"{escape(share.claimant)}</strong>"
+        f"{state_chip(share.label)}"
+        "</div>"
+        f'<div style="color:{INK};font-size:26px;font-weight:{WEIGHT_BOLD};'
+        f'line-height:1.2;">{inr(share.share_paise)}</div>'
+        '<div style="'
+        f"color:{INK_MUTED};font-size:{FONT_SIZE_SMALL};"
+        f"margin-top:{SPACING['xs']};margin-bottom:{SPACING['sm']};"
+        f'">'
+        f"Claimed {inr(share.disputed_paise)} · "
+        f"Held on complaint {inr(share.hold_paise)}"
+        "</div>"
+        '<div style="'
+        f"color:{INK_MUTED};font-size:{FONT_SIZE_SMALL};"
+        f"line-height:{LINE_HEIGHT};"
+        f'">'
+        f"{escape(share.reason)}"
+        "</div>"
+        f"{note_html}"
+        "</div>"
     )

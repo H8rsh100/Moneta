@@ -2,7 +2,7 @@
 
 import streamlit as st
 
-from components import inr
+from components import claimant_card, inr
 from context import AppContext
 from moneta.attribution import attribute
 from moneta.generator import Scenario
@@ -36,11 +36,12 @@ def render(scenario: Scenario, ctx: AppContext) -> None:
 
     st.caption(report.assumption_footer)
 
-    for a in report.attributions:
-        with st.expander(f"{a.claimant} — {inr(a.share_paise)} ({a.label})"):
-            st.write(a.reason)
-            for note in a.notes:
-                st.warning(note)
+    # Result cards: every share visible beside its label and reason —
+    # nothing hidden behind an expander.
+    columns = st.columns(2)
+    for index, a in enumerate(report.attributions):
+        with columns[index % 2]:
+            st.markdown(claimant_card(a), unsafe_allow_html=True)
 
     for note in report.notes:
         st.warning(note)
