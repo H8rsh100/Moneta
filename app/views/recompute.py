@@ -2,7 +2,7 @@
 
 import streamlit as st
 
-from components import inr
+from components import change_card, inr
 from context import AppContext
 from delta_chart import build_share_comparison
 from moneta.attribution import ClaimInput
@@ -82,17 +82,6 @@ def render(scenario: Scenario, ctx: AppContext) -> None:
         for change in sorted(
             result.changes, key=lambda c: abs(c.delta_paise), reverse=True
         ):
-            arrow = (
-                "▲"
-                if change.delta_paise > 0
-                else "▼"
-                if change.delta_paise < 0
-                else "■"
-            )
-            with st.expander(
-                f"{change.claimant} {arrow} {inr(abs(change.delta_paise))} "
-                f"({inr(change.before_paise)} → {inr(change.after_paise)})"
-            ):
-                st.write(change.reason)
+            st.markdown(change_card(change), unsafe_allow_html=True)
     else:
         st.success(result.summary)

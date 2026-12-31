@@ -2,9 +2,13 @@
 
 import dataclasses
 
-from components import claimant_card, state_chip
+from components import change_card, claimant_card, delta_pill, state_chip
 from moneta.attribution import Attribution
+from moneta.recompute import ShareChange
 from theme import (
+    DELTA_DOWN,
+    DELTA_FLAT,
+    DELTA_UP,
     STATE_ATTRIBUTED,
     STATE_DISPUTED,
     STATE_PRO_RATA,
@@ -83,3 +87,44 @@ def test_card_escapes_content():
     html = claimant_card(share)
     assert "<img" not in html
     assert "&lt;img" in html
+
+
+def test_delta_pill_encodes_direction_with_glyph_and_colour():
+    up = delta_pill(3_128_882)
+    assert "▲" in up and "₹31,288.82" in up
+    assert DELTA_UP.fg in up and DELTA_UP.bg in up
+
+    down = delta_pill(-435_900)
+    assert "▼" in down and "₹4,359.00" in down
+    assert DELTA_DOWN.fg in down and DELTA_DOWN.bg in down
+
+    flat = delta_pill(0)
+    assert "no change" in flat
+    assert DELTA_FLAT.fg in flat
+
+
+def test_change_card_carries_full_narrative():
+    change = ShareChange(
+        claimant="W",
+        before_paise=0,
+        after_paise=3_128_882,
+        reason="New claim: W filed Rs 38,443.00 after the initial "
+               "allocation, so this claim receives a pro-rata share.",
+    )
+    html = change_card(change)
+    assert "W" in html
+    assert "▲" in html
+    assert "₹0.00 → ₹31,288.82" in html
+    assert "receives a pro-rata share" in html
+
+
+def test_change_card_escapes_reason():
+    change = ShareChange(
+        claimant="X",
+        before_paise=100,
+        after_paise=200,
+        reason="<script>alert('x')</script>",
+    )
+    html = change_card(change)
+    assert "<script>" not in html
+    assert "&lt;script&gt;" in html
