@@ -147,6 +147,42 @@ def css() -> str:
     padding: {SPACING["lg"]};
 }}
 
+/* Ledger tables: ruled rows on fresh sheet, mono tabular figures */
+[data-testid="stDataFrame"], [data-testid="stTable"] {{
+    border: {BORDER_WIDTH} solid {BORDER};
+    border-radius: {RADIUS};
+    background: {SURFACE};
+}}
+[data-testid="stDataFrame"] table,
+[data-testid="stTable"] table {{
+    font-family: {FONT_STACK};
+    font-feature-settings: {FONT_FEATURES};
+}}
+[data-testid="stDataFrame"] thead tr th,
+[data-testid="stTable"] thead tr th {{
+    background: {ACCENT_SOFT};
+    color: {ACCENT};
+    font-family: {FONT_MONO};
+    font-size: {FONT_SIZE_SMALL};
+    font-weight: {WEIGHT_BOLD};
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border-bottom: 2px solid {ACCENT};
+}}
+[data-testid="stDataFrame"] tbody tr:nth-child(even),
+[data-testid="stTable"] tbody tr:nth-child(even) {{
+    background: rgba(124, 45, 18, 0.035);
+}}
+[data-testid="stDataFrame"] tbody tr td,
+[data-testid="stTable"] tbody tr td {{
+    border-bottom: 1px solid {BORDER};
+    color: {INK};
+}}
+[data-testid="stDataFrame"] tbody tr:hover,
+[data-testid="stTable"] tbody tr:hover {{
+    background: {ACCENT_SOFT};
+}}
+
 /* Standing notice: crimson rubber stamp */
 .moneta-stamp {{
     display: inline-block;

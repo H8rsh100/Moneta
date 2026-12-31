@@ -50,6 +50,13 @@ def test_figures_use_tabular_numerals():
     assert '"tnum"' in css
 
 
+def test_tables_render_as_ruled_ledger():
+    """Data tables take the ledger treatment: mono header, ruled rows."""
+    assert '[data-testid="stDataFrame"] thead tr th' in css
+    assert "border-bottom: 2px solid" in css
+    assert "nth-child(even)" in css  # zebra banding for wide rows
+
+
 def test_no_unescaped_braces_leak_from_f_strings():
     """A stray single-brace would break CSS parsing silently."""
     body = css[len("<style>") : -len("</style>")]
