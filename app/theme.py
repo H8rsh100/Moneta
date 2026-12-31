@@ -1,0 +1,146 @@
+"""Design tokens for the Moneta interface.
+
+A single source of truth for colour, typography, spacing and radius. Views
+and components must reference these tokens rather than literal values, so
+the palette can be re-tuned in one place.
+
+Palette intent: formal and government-facing — deep navy for authority,
+slate for text, and three semantic state colours that map to the SOP's own
+vocabulary (reasonably attributed / commingled — pro-rata / disputed).
+Every foreground/background pair is validated for WCAG AA contrast by
+``tests/test_theme.py``.
+"""
+
+from dataclasses import dataclass
+
+# --------------------------------------------------------------------------
+# Colour — neutrals
+# --------------------------------------------------------------------------
+INK = "#0F172A"  # primary text
+INK_MUTED = "#475569"  # secondary text
+PAPER = "#FFFFFF"  # page surface
+SURFACE = "#F8FAFC"  # raised surface / table header
+BORDER = "#E2E8F0"  # hairlines
+
+# --------------------------------------------------------------------------
+# Colour — brand
+# --------------------------------------------------------------------------
+ACCENT = "#1E3A8A"  # deep navy: links, focus, primary actions
+ACCENT_SOFT = "#E0E7FF"  # accent wash for selected states
+
+# --------------------------------------------------------------------------
+# Colour — semantic states (SOP vocabulary)
+# --------------------------------------------------------------------------
+@dataclass(frozen=True)
+class StateTokens:
+    """Colour pair for one attribution state, plus its display label."""
+
+    key: str
+    label: str
+    fg: str  # text colour, validated against `bg`
+    bg: str  # chip / banner background
+    accent: str  # rule, icon or bar colour
+
+
+STATE_ATTRIBUTED = StateTokens(
+    key="attributed",
+    label="Reasonably attributed",
+    fg="#14532D",
+    bg="#DCFCE7",
+    accent="#15803D",
+)
+
+STATE_PRO_RATA = StateTokens(
+    key="pro-rata",
+    label="Commingled — pro-rata",
+    fg="#78350F",
+    bg="#FEF3C7",
+    accent="#B45309",
+)
+
+STATE_DISPUTED = StateTokens(
+    key="disputed",
+    label="Disputed",
+    fg="#7F1D1D",
+    bg="#FEE2E2",
+    accent="#B91C1C",
+)
+
+# Engine labels (moneta.attribution) → state tokens. Unknown labels fall
+# back to the disputed treatment so a new label can never render bare.
+STATE_BY_ENGINE_LABEL: dict[str, StateTokens] = {
+    "reasonably attributed": STATE_ATTRIBUTED,
+    "commingled - pro-rata": STATE_PRO_RATA,
+}
+
+# Delta direction tokens for recomputed shares.
+DELTA_UP = StateTokens(key="delta-up", label="Increase", fg="#14532D", bg="#DCFCE7", accent="#15803D")
+DELTA_DOWN = StateTokens(key="delta-down", label="Decrease", fg="#7F1D1D", bg="#FEE2E2", accent="#B91C1C")
+DELTA_FLAT = StateTokens(key="delta-flat", label="Unchanged", fg="#334155", bg="#F1F5F9", accent="#64748B")
+
+
+def state_for_label(label: str) -> StateTokens:
+    """Map an engine attribution label to its state tokens.
+
+    Unknown labels render with the disputed treatment — a label we do not
+    recognise must never appear unstyled. Typographic dashes are normalised
+    so "commingled — pro-rata" and "commingled - pro-rata" match alike.
+    """
+    normalised = label.strip().lower().replace("—", "-").replace("–", "-")
+    return STATE_BY_ENGINE_LABEL.get(normalised, STATE_DISPUTED)
+
+
+# --------------------------------------------------------------------------
+# Typography
+# --------------------------------------------------------------------------
+FONT_STACK = '"Noto Sans", "Segoe UI", system-ui, -apple-system, sans-serif'
+FONT_MONO = '"Cascadia Mono", "Consolas", "SF Mono", monospace'
+FONT_SIZE_BASE = "15px"
+FONT_SIZE_SMALL = "13px"
+LINE_HEIGHT = "1.55"
+WEIGHT_REGULAR = "400"
+WEIGHT_MEDIUM = "500"
+WEIGHT_BOLD = "650"
+
+# --------------------------------------------------------------------------
+# Spacing & shape
+# --------------------------------------------------------------------------
+SPACING = {
+    "xs": "4px",
+    "sm": "8px",
+    "md": "12px",
+    "lg": "16px",
+    "xl": "24px",
+    "2xl": "32px",
+}
+RADIUS = "8px"
+RADIUS_PILL = "999px"
+BORDER_WIDTH = "1px"
+
+# --------------------------------------------------------------------------
+# WCAG contrast helpers (used by the token test)
+# --------------------------------------------------------------------------
+def _srgb_to_linear(channel: int) -> float:
+    c = channel / 255
+    return c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4
+
+
+def relative_luminance(hex_colour: str) -> float:
+    """WCAG relative luminance of an #RRGGBB colour."""
+    value = hex_colour.lstrip("#")
+    if len(value) != 6:
+        raise ValueError(f"expected #RRGGBB, got {hex_colour!r}")
+    r, g, b = (int(value[i : i + 2], 16) for i in (0, 2, 4))
+    return (
+        0.2126 * _srgb_to_linear(r)
+        + 0.7152 * _srgb_to_linear(g)
+        + 0.0722 * _srgb_to_linear(b)
+    )
+
+
+def contrast_ratio(foreground: str, background: str) -> float:
+    """WCAG contrast ratio between two colours (1.0 – 21.0)."""
+    l1 = relative_luminance(foreground)
+    l2 = relative_luminance(background)
+    lighter, darker = max(l1, l2), min(l1, l2)
+    return (lighter + 0.05) / (darker + 0.05)
