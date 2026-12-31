@@ -19,7 +19,9 @@ from theme import (
     RADIUS,
     RADIUS_PILL,
     SPACING,
+    STATE_ATTRIBUTED,
     STATE_DISPUTED,
+    STATE_PRO_RATA,
     WEIGHT_BOLD,
     WEIGHT_MEDIUM,
     is_known_label,
@@ -172,6 +174,94 @@ def change_card(change: ShareChange) -> str:
         f"line-height:{LINE_HEIGHT};"
         f'">'
         f"{escape(change.reason)}"
+        "</div>"
+        "</div>"
+    )
+
+
+def decision_pill(decision: str) -> str:
+    """One IO's decision as a glyph-and-colour pill.
+
+    Agreement takes the attributed-green treatment, disagreement the
+    disputed-red; the glyph carries the meaning if colour is unavailable.
+    """
+    agreed = decision == "agree"
+    tokens = STATE_ATTRIBUTED if agreed else STATE_DISPUTED
+    glyph = "✓" if agreed else "✗"
+    return (
+        '<span class="moneta-decision" style="'
+        "display:inline-block;"
+        f"padding:2px 10px;"
+        f"border-radius:{RADIUS_PILL};"
+        f"background:{tokens.bg};"
+        f"color:{tokens.fg};"
+        f"border:1px solid {tokens.accent};"
+        f"font-size:{FONT_SIZE_SMALL};"
+        f"font-weight:{WEIGHT_MEDIUM};"
+        'white-space:nowrap;">'
+        f"{glyph} {escape(decision)}"
+        "</span>"
+    )
+
+
+def consensus_status(
+    reached: bool,
+    elapsed_seconds: float | None,
+    pending: tuple[str, ...],
+    disagreeing: tuple[str, ...],
+) -> str:
+    """Consensus state as a single card: reached (with time to consensus)
+    or pending (with who is outstanding)."""
+    if reached:
+        header_bg, header_fg, header_accent = (
+            STATE_ATTRIBUTED.bg,
+            STATE_ATTRIBUTED.fg,
+            STATE_ATTRIBUTED.accent,
+        )
+        title = "✓ Consensus reached"
+        body = "All expected IOs have agreed with due justifications."
+        if elapsed_seconds is not None:
+            minutes = f"{elapsed_seconds / 60:,.1f}"
+            body += (
+                '<div style="'
+                f"color:{header_fg};font-size:26px;"
+                f"font-weight:{WEIGHT_BOLD};margin-top:{SPACING['sm']};"
+                f'">{minutes} minutes</div>'
+                '<div style="'
+                f"color:{INK_MUTED};font-size:{FONT_SIZE_SMALL};"
+                f'">Time from first recorded decision to consensus</div>'
+            )
+    else:
+        header_bg, header_fg, header_accent = (
+            STATE_PRO_RATA.bg,
+            STATE_PRO_RATA.fg,
+            STATE_PRO_RATA.accent,
+        )
+        title = "◷ Consensus pending"
+        lines = []
+        if pending:
+            lines.append(f"Awaiting: {escape(', '.join(pending))}.")
+        if disagreeing:
+            lines.append(f"Disagreeing: {escape(', '.join(disagreeing))}.")
+        body = '<br>'.join(lines) or "No decisions recorded yet."
+
+    return (
+        '<div class="moneta-status" style="'
+        f"background:{PAPER};border:1px solid {BORDER};"
+        f"border-left:4px solid {header_accent};"
+        f"border-radius:{RADIUS};padding:{SPACING['lg']};"
+        f'margin-bottom:{SPACING["md"]};">'
+        '<div style="'
+        f"background:{header_bg};color:{header_fg};"
+        f"border-radius:{RADIUS};padding:{SPACING['sm']} {SPACING['md']};"
+        f"font-weight:{WEIGHT_MEDIUM};margin-bottom:{SPACING['sm']};"
+        f'">'
+        f"{title}"
+        "</div>"
+        '<div style="'
+        f"color:{INK};font-size:{FONT_SIZE_BASE};line-height:{LINE_HEIGHT};"
+        f'">'
+        f"{body}"
         "</div>"
         "</div>"
     )

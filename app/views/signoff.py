@@ -1,7 +1,10 @@
 """IO sign-off view: record agree/disagree decisions with justifications."""
 
+from html import escape
+
 import streamlit as st
 
+from components import consensus_status, decision_pill
 from context import AppContext
 from moneta.generator import Scenario
 from moneta.signoff import SignOffLog
@@ -50,6 +53,37 @@ def render(scenario: Scenario, ctx: AppContext) -> None:
 
     st.divider()
     if log.entries:
+        latest = log.latest_by_io()
+        pending = sorted(expected - set(latest))
+        disagreeing = sorted(
+            io
+            for io in expected
+            if io in latest and latest[io].decision == "disagree"
+        )
+        reached = log.consensus_reached(expected)
+        elapsed = log.time_to_consensus(expected)
+
+        # Current position per IO, as glyph-and-colour pills.
+        pills = "".join(
+            '<span style="margin-right:12px;white-space:nowrap;">'
+            f"<strong>{escape(io)}</strong> "
+            f"{decision_pill(latest[io].decision)}</span>"
+            for io in sorted(expected)
+            if io in latest
+        )
+        if pills:
+            st.markdown(
+                f'<div style="margin-bottom:12px;">{pills}</div>',
+                unsafe_allow_html=True,
+            )
+
+        st.markdown(
+            consensus_status(
+                reached, elapsed, tuple(pending), tuple(disagreeing)
+            ),
+            unsafe_allow_html=True,
+        )
+
         st.markdown("**Sign-off log**")
         st.dataframe(
             [
@@ -67,31 +101,6 @@ def render(scenario: Scenario, ctx: AppContext) -> None:
             use_container_width=True,
             hide_index=True,
         )
-        reached = log.consensus_reached(expected)
-        if reached:
-            elapsed = log.time_to_consensus(expected)
-            st.success("Consensus reached — all expected IOs have agreed.")
-            st.metric("Time to consensus", f"{elapsed / 60:,.1f} minutes")
-        else:
-            pending = expected - set(log.latest_by_io())
-            disagreeing = [
-                io
-                for io, d in log.status().items()
-                if io in expected and d == "disagree"
-            ]
-            st.warning(
-                "Consensus pending."
-                + (
-                    f" Awaiting: {', '.join(sorted(pending))}."
-                    if pending
-                    else ""
-                )
-                + (
-                    f" Disagreeing: {', '.join(sorted(disagreeing))}."
-                    if disagreeing
-                    else ""
-                )
-            )
         if st.button("Reset sign-off log"):
             st.session_state.signoff_logs[ctx.seed] = SignOffLog()
             st.rerun()

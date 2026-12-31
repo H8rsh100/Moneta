@@ -2,7 +2,14 @@
 
 import dataclasses
 
-from components import change_card, claimant_card, delta_pill, state_chip
+from components import (
+    change_card,
+    claimant_card,
+    consensus_status,
+    decision_pill,
+    delta_pill,
+    state_chip,
+)
 from moneta.attribution import Attribution
 from moneta.recompute import ShareChange
 from theme import (
@@ -128,3 +135,38 @@ def test_change_card_escapes_reason():
     html = change_card(change)
     assert "<script>" not in html
     assert "&lt;script&gt;" in html
+
+
+def test_decision_pill_encodes_agreement():
+    agree = decision_pill("agree")
+    assert "✓ agree" in agree
+    assert STATE_ATTRIBUTED.bg in agree
+
+    disagree = decision_pill("disagree")
+    assert "✗ disagree" in disagree
+    assert STATE_DISPUTED.bg in disagree
+
+
+def test_consensus_reached_card_shows_time():
+    html = consensus_status(True, 720.0, (), ())
+    assert "Consensus reached" in html
+    assert "12.0 minutes" in html
+    assert STATE_ATTRIBUTED.accent in html
+
+
+def test_consensus_pending_card_lists_outstanding_ios():
+    html = consensus_status(
+        False, None, ("IO-Delhi",), ("IO-Bihar",)
+    )
+    assert "Consensus pending" in html
+    assert "Awaiting: IO-Delhi" in html
+    assert "Disagreeing: IO-Bihar" in html
+    assert STATE_PRO_RATA.accent in html
+
+
+def test_consensus_status_escapes_io_names():
+    html = consensus_status(
+        False, None, ("<img src=x>",), ()
+    )
+    assert "<img" not in html
+    assert "&lt;img" in html
