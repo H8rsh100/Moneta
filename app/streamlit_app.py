@@ -9,11 +9,15 @@ appears under every result. Synthetic data only.
 import sys
 from pathlib import Path
 
-# Ensure the application directory is importable regardless of entry point
-# (`streamlit run app/streamlit_app.py`, AppTest, or an IDE runner).
+# Ensure the application and package directories are importable regardless
+# of entry point (`streamlit run app/streamlit_app.py`, AppTest, or an IDE
+# runner). `src` is added only when moneta is not already installed, so an
+# editable install still wins.
 APP_DIR = Path(__file__).resolve().parent
-if str(APP_DIR) not in sys.path:
-    sys.path.insert(0, str(APP_DIR))
+SRC_DIR = APP_DIR.parent / "src"
+for _path in (APP_DIR, SRC_DIR):
+    if str(_path) not in sys.path:
+        sys.path.insert(0, str(_path))
 
 import streamlit as st
 
