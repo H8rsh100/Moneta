@@ -79,6 +79,16 @@ DELTA_DOWN = StateTokens(key="delta-down", label="Decrease", fg="#7F1D1D", bg="#
 DELTA_FLAT = StateTokens(key="delta-flat", label="Unchanged", fg="#334155", bg="#F1F5F9", accent="#64748B")
 
 
+def _normalise(label: str) -> str:
+    """Lowercase and normalise typographic dashes for label lookup."""
+    return label.strip().lower().replace("—", "-").replace("–", "-")
+
+
+def is_known_label(label: str) -> bool:
+    """Whether the palette has explicit tokens for this engine label."""
+    return _normalise(label) in STATE_BY_ENGINE_LABEL
+
+
 def state_for_label(label: str) -> StateTokens:
     """Map an engine attribution label to its state tokens.
 
@@ -86,8 +96,7 @@ def state_for_label(label: str) -> StateTokens:
     recognise must never appear unstyled. Typographic dashes are normalised
     so "commingled — pro-rata" and "commingled - pro-rata" match alike.
     """
-    normalised = label.strip().lower().replace("—", "-").replace("–", "-")
-    return STATE_BY_ENGINE_LABEL.get(normalised, STATE_DISPUTED)
+    return STATE_BY_ENGINE_LABEL.get(_normalise(label), STATE_DISPUTED)
 
 
 # --------------------------------------------------------------------------
