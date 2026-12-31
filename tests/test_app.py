@@ -44,8 +44,8 @@ def test_app_shows_standing_guardrail_banner():
     at.run()
     assert not at.exception
     surfaces = [m.value for m in at.markdown]
-    banner = next(s for s in surfaces if "moneta-banner" in s)
-    assert "Decision support only" in banner
+    banner = next(s for s in surfaces if "Decision support only" in s)
+    assert "moneta-banner" in banner
     assert "investigating officer decides" in banner
 
 

@@ -128,6 +128,33 @@ def css() -> str:
 [data-testid="stDivider"] hr {{
     border-color: {BORDER};
 }}
+
+/* Accessibility: a visible focus ring on every interactive element,
+   so keyboard navigation never relies on the browser default that
+   component chrome can erase. */
+.stApp :focus-visible {{
+    outline: 3px solid {ACCENT};
+    outline-offset: 2px;
+}}
+
+/* Accessibility: honour reduced-motion preferences — no transitions
+   for users who have asked the OS for them. */
+@media (prefers-reduced-motion: reduce) {{
+    .stApp *, .stApp *::before, .stApp *::after {{
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }}
+}}
+
+/* Accessibility: high-contrast forced-colours mode — restore the
+   borders that component backgrounds would otherwise hide. */
+@media (forced-colors: active) {{
+    .moneta-card, .moneta-status, .moneta-footer, .moneta-banner {{
+        border: 1px solid CanvasText;
+    }}
+}}
 </style>
 """
 
