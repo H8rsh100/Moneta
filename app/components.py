@@ -12,8 +12,8 @@ from theme import (
     DELTA_DOWN,
     DELTA_FLAT,
     DELTA_UP,
-    FONT_HEADINGS,
-    FONT_MONO,
+    FONT_HEADINGS_INLINE,
+    FONT_MONO_INLINE,
     FONT_SIZE_BASE,
     FONT_SIZE_SMALL,
     INK,
@@ -62,20 +62,25 @@ def masthead(title: str, subtitle: str, reference: str,
     serial = ""
     if seed is not None:
         serial = (
-            f'<span style="'
-            f"font-family:{FONT_MONO};font-size:{FONT_SIZE_SMALL};"
+            f'<div style="'
+            f"font-family:{FONT_MONO_INLINE};font-size:{FONT_SIZE_SMALL};"
             f"letter-spacing:0.1em;color:{INK_MUTED};"
-            f'">{escape(serial_number(seed))}</span>'
+            f"margin-top:{SPACING['xs']};"
+            f'text-align:right;">'
+            f"{escape(serial_number(seed))}"
+            "</div>"
         )
     dateline = (
+        '<div style="text-align:right;">'
         '<span style="'
         f"font-size:{FONT_SIZE_SMALL};letter-spacing:0.08em;"
         f"text-transform:uppercase;color:{INK_MUTED};"
+        f"white-space:nowrap;"
         f'">'
         f"{escape(reference)}"
         "</span>"
-        + (f'<span style="color:{BORDER};">{" | "}</span>' + serial
-           if serial else "")
+        + serial
+        + "</div>"
     )
     rosette = (
         '<div aria-hidden="true" style="'
@@ -101,7 +106,7 @@ def masthead(title: str, subtitle: str, reference: str,
         f"border-bottom:1px solid {BORDER};"
         f'">',
         '<span style="'
-        f"font-family:{FONT_HEADINGS};font-weight:{WEIGHT_BOLD};"
+        f"font-family:{FONT_HEADINGS_INLINE};font-weight:{WEIGHT_BOLD};"
         f"font-size:17px;letter-spacing:0.2em;text-transform:uppercase;"
         f"color:{ACCENT};"
         f'">Moneta</span>',
@@ -115,7 +120,7 @@ def masthead(title: str, subtitle: str, reference: str,
         f'">',
         '<div style="flex:1;min-width:0;">',
         '<h1 style="'
-        f"font-family:{FONT_HEADINGS};font-weight:{WEIGHT_BOLD};"
+        f"font-family:{FONT_HEADINGS_INLINE};font-weight:{WEIGHT_BOLD};"
         f"font-size:32px;line-height:1.15;letter-spacing:-0.015em;"
         f"color:{INK};margin:0 0 {SPACING['sm']};"
         f'">',

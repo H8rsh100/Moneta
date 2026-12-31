@@ -123,6 +123,11 @@ NODE_COLOURS: dict[str, str] = {
 FONT_STACK = '"Source Sans 3", "Segoe UI", system-ui, sans-serif'
 FONT_HEADINGS = '"Source Serif 4", "Georgia", "Times New Roman", serif'
 FONT_MONO = '"IBM Plex Mono", "Cascadia Mono", "Consolas", monospace'
+# Single-quoted variants for inline style="..." attributes, where a
+# double quote inside the value would terminate the attribute early.
+FONT_STACK_INLINE = FONT_STACK.replace('"', "'")
+FONT_HEADINGS_INLINE = FONT_HEADINGS.replace('"', "'")
+FONT_MONO_INLINE = FONT_MONO.replace('"', "'")
 FONT_SIZE_BASE = "16px"
 FONT_SIZE_SMALL = "13.5px"
 LINE_HEIGHT = "1.6"

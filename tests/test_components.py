@@ -1,6 +1,7 @@
 """Tests for shared rendering components."""
 
 import dataclasses
+import re
 
 from components import (
     assumption_footer,
@@ -230,3 +231,15 @@ def test_masthead_engraves_rosette_and_serial():
 def test_masthead_without_seed_omits_serial():
     html = masthead(title="T", subtitle="S", reference="R")
     assert "File No." not in html
+
+
+def test_masthead_inline_styles_never_embed_double_quotes():
+    """A double quote inside style="..." would terminate the attribute
+    and strip the whole declaration (the font stacks contain quotes)."""
+    html = masthead(title="T", subtitle="S", reference="R", seed=42)
+    for attribute in re.findall(r'style="([^"]*)"', html):
+        assert '"' not in attribute
+    # The wordmark must survive as a real element with its family set.
+    assert re.search(
+        r'<span style="[^"]*font-family[^"]*">Moneta</span>', html
+    ), html[:400]
