@@ -105,14 +105,36 @@ def css() -> str:
     font-size: {FONT_SIZE_SMALL};
 }}
 
-/* Tabs */
+/* Tabs: a ruled navigation bar, not default Streamlit chrome. */
+[role="tablist"] {{
+    border-bottom: {BORDER_WIDTH} solid {BORDER};
+    gap: {SPACING["xs"]};
+}}
 [role="tab"] {{
     color: {INK_MUTED};
     font-weight: {WEIGHT_MEDIUM};
+    font-size: {FONT_SIZE_BASE};
+    padding: {SPACING["sm"]} {SPACING["lg"]};
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    transition: color 120ms ease, border-color 120ms ease;
+}}
+[role="tab"]:hover {{
+    color: {INK};
 }}
 [role="tab"][aria-selected="true"] {{
     color: {ACCENT};
     border-bottom-color: {ACCENT};
+    font-weight: {WEIGHT_BOLD};
+}}
+
+/* Result cards: lift on hover to signal they are readable units. */
+.moneta-card {{
+    transition: box-shadow 140ms ease, transform 140ms ease;
+}}
+.moneta-card:hover {{
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.10);
+    transform: translateY(-1px);
 }}
 
 /* Expanders */
@@ -132,10 +154,24 @@ def css() -> str:
     font-weight: {WEIGHT_MEDIUM};
 }}
 
-/* Sidebar */
+/* Sidebar: brand wordmark and quiet controls. */
 [data-testid="stSidebar"] {{
     background: {SURFACE};
     border-right: {BORDER_WIDTH} solid {BORDER};
+}}
+[data-testid="stSidebar"] h1 {{
+    font-family: {FONT_HEADINGS};
+    font-size: 22px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: {ACCENT};
+}}
+[data-testid="stSidebar"] [data-testid="stCaption"] {{
+    color: {INK_MUTED};
+}}
+[data-testid="stSidebar"] label {{
+    font-weight: {WEIGHT_MEDIUM};
+    color: {INK};
 }}
 
 /* Dividers */
