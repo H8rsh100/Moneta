@@ -2,13 +2,50 @@
 
 import streamlit as st
 
-from components import inr
+from components import inr, state_chip
 from context import AppContext
 from moneta.generator import Scenario
+from theme import (
+    STATE_ATTRIBUTED,
+    STATE_DISPUTED,
+    STATE_PRO_RATA,
+    SPACING,
+    FONT_SIZE_SMALL,
+    INK_MUTED,
+    LINE_HEIGHT,
+    BORDER,
+    RADIUS,
+    PAPER,
+)
+
+
+def _legend() -> str:
+    """The three SOP states, rendered once as a visible legend.
+
+    The attribution vocabulary appears on every result surface; showing it
+    up front means a reader never meets an unexplained colour.
+    """
+    items = "".join(
+        '<span style="'
+        f"margin-right:{SPACING['lg']};white-space:nowrap;\""
+        f">{state_chip(t.label)}</span>"
+        for t in (STATE_ATTRIBUTED, STATE_PRO_RATA, STATE_DISPUTED)
+    )
+    return (
+        '<div style="'
+        f"background:{PAPER};border:1px solid {BORDER};"
+        f"border-radius:{RADIUS};padding:{SPACING['md']} {SPACING['lg']};"
+        f"color:{INK_MUTED};font-size:{FONT_SIZE_SMALL};"
+        f"line-height:{LINE_HEIGHT};margin-bottom:{SPACING['lg']};"
+        f'"><strong style="color:{INK_MUTED};">SOP states:</strong> '
+        f"{items}</div>"
+    )
 
 
 def render(scenario: Scenario, ctx: AppContext) -> None:
     states = sorted({c.state for c in scenario.complaints})
+    st.markdown(_legend(), unsafe_allow_html=True)
+
     c1, c2, c3, c4, c5 = st.columns(5)
     c1.metric("Victims", len(scenario.complaints))
     c2.metric("States/UTs", len(states))

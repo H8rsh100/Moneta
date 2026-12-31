@@ -38,6 +38,18 @@ def test_attribution_tab_shows_labelled_table_and_footer():
     assert any("Mixing assumption" in s for s in surfaces)
 
 
+def test_overview_shows_the_sop_state_legend():
+    """A reader must meet the attribution vocabulary before any figure."""
+    at = _app()
+    at.run()
+    assert not at.exception
+    surfaces = [m.value for m in at.markdown]
+    legend = next(s for s in surfaces if "SOP states" in s)
+    assert "Reasonably attributed" in legend
+    assert "Commingled — pro-rata" in legend
+    assert "Disputed" in legend
+
+
 def test_trail_tab_renders_the_graph():
     at = _app()
     at.run()
