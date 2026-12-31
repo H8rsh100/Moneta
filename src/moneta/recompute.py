@@ -4,7 +4,7 @@ The SOP's Process 2 contemplates complaints arriving against a pool that is
 already under assessment ("amounts held after later complaints can go to the
 appropriate victim"). This module re-runs attribution over an updated claim
 set and reports, claimant by claimant, exactly which shares changed, by how
-much, and why — so the investigating officer sees the effect of a late
+much, and why, so the investigating officer sees the effect of a late
 complaint rather than a silently revised table.
 
 All values are integer paise. As with attribution, every change carries a

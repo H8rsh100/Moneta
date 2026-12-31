@@ -4,9 +4,9 @@ A single source of truth for colour, typography, spacing and radius. Views
 and components must reference these tokens rather than literal values, so
 the palette can be re-tuned in one place.
 
-Palette intent: formal and government-facing — deep navy for authority,
+Palette intent: formal and government-facing. Deep navy for authority,
 slate for text, and three semantic state colours that map to the SOP's own
-vocabulary (reasonably attributed / commingled — pro-rata / disputed).
+vocabulary (reasonably attributed, commingled → pro-rata, disputed).
 Every foreground/background pair is validated for WCAG AA contrast by
 ``tests/test_theme.py``.
 """
@@ -14,7 +14,7 @@ Every foreground/background pair is validated for WCAG AA contrast by
 from dataclasses import dataclass
 
 # --------------------------------------------------------------------------
-# Colour — neutrals
+# Colour: neutrals
 # --------------------------------------------------------------------------
 INK = "#0F172A"  # primary text
 INK_MUTED = "#475569"  # secondary text
@@ -23,13 +23,13 @@ SURFACE = "#F8FAFC"  # raised surface / table header
 BORDER = "#E2E8F0"  # hairlines
 
 # --------------------------------------------------------------------------
-# Colour — brand
+# Colour: brand
 # --------------------------------------------------------------------------
 ACCENT = "#1E3A8A"  # deep navy: links, focus, primary actions
 ACCENT_SOFT = "#E0E7FF"  # accent wash for selected states
 
 # --------------------------------------------------------------------------
-# Colour — semantic states (SOP vocabulary)
+# Colour: semantic states (SOP vocabulary)
 # --------------------------------------------------------------------------
 @dataclass(frozen=True)
 class StateTokens:
@@ -52,7 +52,7 @@ STATE_ATTRIBUTED = StateTokens(
 
 STATE_PRO_RATA = StateTokens(
     key="pro-rata",
-    label="Commingled — pro-rata",
+    label="Commingled - pro-rata",
     fg="#78350F",
     bg="#FEF3C7",
     accent="#B45309",
@@ -104,7 +104,7 @@ NODE_COLOURS: dict[str, str] = {
 
 def _normalise(label: str) -> str:
     """Lowercase and normalise typographic dashes for label lookup."""
-    return label.strip().lower().replace("—", "-").replace("–", "-")
+    return label.strip().lower().replace("\u2014", "-").replace("\u2013", "-")
 
 
 def is_known_label(label: str) -> bool:
@@ -115,24 +115,42 @@ def is_known_label(label: str) -> bool:
 def state_for_label(label: str) -> StateTokens:
     """Map an engine attribution label to its state tokens.
 
-    Unknown labels render with the disputed treatment — a label we do not
+    Unknown labels render with the disputed treatment: a label we do not
     recognise must never appear unstyled. Typographic dashes are normalised
-    so "commingled — pro-rata" and "commingled - pro-rata" match alike.
+    so any typographic dash variant of the label matches alike.
     """
     return STATE_BY_ENGINE_LABEL.get(_normalise(label), STATE_DISPUTED)
 
 
 # --------------------------------------------------------------------------
 # Typography
+#
+# Two web fonts, loaded by ``styles.font_imports``:
+#   - Source Serif 4 for headings: the authority of a printed government
+#     order; a serif signals "document", not "dashboard".
+#   - Source Sans 3 for everything else: a humanist sans designed for
+#     interfaces and dense tables, with true tabular figures for money.
+# Fallbacks are real installed faces, not bare "sans-serif".
 # --------------------------------------------------------------------------
-FONT_STACK = '"Noto Sans", "Segoe UI", system-ui, -apple-system, sans-serif'
+FONT_STACK = '"Source Sans 3", "Segoe UI", system-ui, sans-serif'
+FONT_HEADINGS = '"Source Serif 4", "Georgia", "Times New Roman", serif'
 FONT_MONO = '"Cascadia Mono", "Consolas", "SF Mono", monospace'
-FONT_SIZE_BASE = "15px"
-FONT_SIZE_SMALL = "13px"
-LINE_HEIGHT = "1.55"
+FONT_SIZE_BASE = "16px"
+FONT_SIZE_SMALL = "13.5px"
+LINE_HEIGHT = "1.6"
 WEIGHT_REGULAR = "400"
 WEIGHT_MEDIUM = "500"
 WEIGHT_BOLD = "650"
+# Money and other figures: lining tabular numerals so columns align.
+FONT_FEATURES = '"tnum" 1, "lnum" 1'
+
+# Web-font stylesheet (Google Fonts, display=swap so text never hides).
+FONT_IMPORT_URL = (
+    "https://fonts.googleapis.com/css2?"
+    "family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400"
+    "&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700"
+    "&display=swap"
+)
 
 # --------------------------------------------------------------------------
 # Spacing & shape
@@ -171,7 +189,7 @@ def relative_luminance(hex_colour: str) -> float:
 
 
 def contrast_ratio(foreground: str, background: str) -> float:
-    """WCAG contrast ratio between two colours (1.0 – 21.0)."""
+    """WCAG contrast ratio between two colours (1.0 to 21.0)."""
     l1 = relative_luminance(foreground)
     l2 = relative_luminance(background)
     lighter, darker = max(l1, l2), min(l1, l2)

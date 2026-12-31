@@ -29,6 +29,27 @@ def test_stylesheet_is_wrapped_in_a_style_element():
     assert css.rstrip().endswith("</style>")
 
 
+def test_web_fonts_are_imported_first():
+    """@import must precede every real rule or browsers drop it."""
+    body = css[len("<style>") :].lstrip()
+    import_at = body.index("@import")
+    root_at = body.index(":root")
+    assert import_at < root_at
+    assert "Source+Serif+4" in body
+    assert "Source+Sans+3" in body
+
+
+def test_headings_use_the_serif_family():
+    assert ".stApp h1, .stApp h2, .stApp h3" in css
+    assert '"Source Serif 4"' in css
+
+
+def test_figures_use_tabular_numerals():
+    """Money columns must align on the digit."""
+    assert "font-feature-settings" in css
+    assert '"tnum"' in css
+
+
 def test_no_unescaped_braces_leak_from_f_strings():
     """A stray single-brace would break CSS parsing silently."""
     body = css[len("<style>") : -len("</style>")]

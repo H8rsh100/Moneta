@@ -38,7 +38,7 @@ def test_pool_ledger_consistency():
 
 
 def test_claims_exceed_pool_balance():
-    """Total claimed losses exceed what survived in the pool — the reason
+    """Total claimed losses exceed what survived in the pool: the reason
     pro-rata allocation is needed at all."""
     s = generate(seed=7)
     total_claimed = sum(c.claimed_paise for c in s.complaints)
@@ -85,7 +85,7 @@ def test_graph_covers_all_accounts_and_transactions():
 
 def test_victim_loss_greater_than_forwarded_amount():
     """The layer-1 mule keeps a commission, so ground truth differs from the
-    claimed loss — the gap between the SOP rule and reality."""
+    claimed loss: the gap between the SOP rule and reality."""
     s = generate(seed=7)
     for c in s.complaints:
         contributed = s.ground_truth.contributions_paise[c.victim_id]

@@ -21,10 +21,10 @@ from theme import (
 )
 
 LAYER_TITLES = {
-    0: "Layer 0 — Victims",
-    1: "Layer 1 — Mule accounts",
-    2: "Layer 2 — Pool account",
-    3: "Layer 3 — Cash-out",
+    0: "Layer 0: Victims",
+    1: "Layer 1: Mule accounts",
+    2: "Layer 2: Pool account",
+    3: "Layer 3: Cash-out",
 }
 
 CASHOUT_EDGE = "#64748B"  # outflow of the pool: neutral slate, no victim

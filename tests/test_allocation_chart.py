@@ -47,4 +47,4 @@ def test_annotation_lists_the_states_shown():
     fig = build_allocation_chart(_report())
     note = fig.layout.annotations[0]["text"]
     assert "Bar colour" in note
-    assert "Commingled — pro-rata" in note
+    assert "Commingled - pro-rata" in note

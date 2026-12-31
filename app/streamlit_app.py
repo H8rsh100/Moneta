@@ -1,4 +1,4 @@
-"""Moneta — application shell.
+"""Moneta: application shell.
 
 Page configuration, sidebar controls and view dispatch. Rendering lives in
 ``app/views``; shared helpers live in ``app/components``. Every rendered
@@ -38,9 +38,9 @@ st.set_page_config(
 styles.inject()
 
 ASSUMPTION_LABELS = {
-    "FIFO — complaint order (SOP default)": Assumption.FIFO,
-    "LIFO — reverse complaint order": Assumption.LIFO,
-    "Proportional — by claim share": Assumption.PROPORTIONAL,
+    "FIFO: complaint order (SOP default)": Assumption.FIFO,
+    "LIFO: reverse complaint order": Assumption.LIFO,
+    "Proportional: by claim share": Assumption.PROPORTIONAL,
 }
 
 
@@ -49,7 +49,7 @@ ASSUMPTION_LABELS = {
 # --------------------------------------------------------------------------
 with st.sidebar:
     st.title("Moneta")
-    st.caption("*Suum cuique* — to each what is theirs.")
+    st.caption("*Suum cuique*: to each what is theirs.")
     st.divider()
 
     seed = st.number_input(
@@ -81,7 +81,7 @@ ctx = AppContext(
 )
 scenario = generate(seed=ctx.seed)
 
-st.title("Fund attribution — Process 2 analysis")
+st.title("Fund attribution for Process 2 analysis")
 st.caption(
     "Multi-victim, multi-jurisdiction allocation of a held pool under "
     "SOP paragraph 5(xiii): direct attribution where reasonably possible, "
@@ -101,7 +101,7 @@ st.markdown(
     f'margin-bottom:{theme.SPACING["lg"]};">'
     "<strong>Decision support only.</strong> Every figure below is a "
     "suggestion carrying its SOP label and reason; the investigating "
-    "officer decides. Synthetic data — no real complaint, account or "
+    "officer decides. Synthetic data only: no real complaint, account or "
     "victim data is used."
     "</div>",
     unsafe_allow_html=True,

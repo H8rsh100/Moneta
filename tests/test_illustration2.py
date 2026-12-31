@@ -52,7 +52,7 @@ def test_reproduces_published_hold_column():
 
 
 def test_every_result_carries_label_and_reason():
-    """Guardrail: no bare numbers — every share has a label and a reason."""
+    """Guardrail: no bare numbers; every share has a label and a reason."""
     report = attribute(_claims(), BALANCE_PAISE, Assumption.FIFO)
     for a in report.attributions:
         assert a.label in ("reasonably attributed", "commingled - pro-rata")
@@ -67,7 +67,7 @@ def test_report_carries_assumption_footer():
 
 
 def test_z_share_exceeds_hold_is_flagged_as_note():
-    """The published example pays Z more than Z's hold — must be surfaced."""
+    """The published example pays Z more than Z's hold; it must be surfaced."""
     report = attribute(_claims(), BALANCE_PAISE, Assumption.FIFO)
     z = report.by_claimant("Z")
     assert z.share_paise > z.hold_paise
@@ -75,7 +75,7 @@ def test_z_share_exceeds_hold_is_flagged_as_note():
 
 
 def test_w_share_with_zero_hold_is_paid():
-    """The published example pays W despite a zero hold — must be reproduced."""
+    """The published example pays W despite a zero hold; it must be reproduced."""
     report = attribute(_claims(), BALANCE_PAISE, Assumption.FIFO)
     w = report.by_claimant("W")
     assert w.hold_paise == 0

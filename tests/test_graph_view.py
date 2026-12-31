@@ -51,7 +51,7 @@ def test_layer_headers_are_annotated():
     fig = _figure()
     texts = [a["text"] for a in fig.layout.annotations]
     assert len(texts) == len(LAYER_TITLES)
-    assert "Layer 2 — Pool account" in texts
+    assert "Layer 2: Pool account" in texts
 
 
 def test_victim_routes_use_distinct_palette_colours():

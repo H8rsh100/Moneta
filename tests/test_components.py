@@ -40,7 +40,7 @@ def test_chip_renders_pro_rata_label():
 
 
 def test_chip_accepts_typographic_dash_variant():
-    html = state_chip("Commingled — Pro-Rata")
+    html = state_chip("Commingled \u2014 Pro-Rata")
     assert STATE_PRO_RATA.bg in html
     assert STATE_PRO_RATA.label in html
 

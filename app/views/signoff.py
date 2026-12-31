@@ -31,7 +31,7 @@ def render(scenario: Scenario, ctx: AppContext) -> None:
     for state in states:
         io_id = f"IO-{state}"
         with st.container(border=True):
-            st.markdown(f"**{io_id}** — {state}")
+            st.markdown(f"**{io_id}**: {state}")
             decision = st.radio(
                 "Decision",
                 ["agree", "disagree"],

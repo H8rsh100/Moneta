@@ -11,6 +11,9 @@ from theme import (
     ACCENT_SOFT,
     BORDER,
     BORDER_WIDTH,
+    FONT_FEATURES,
+    FONT_HEADINGS,
+    FONT_IMPORT_URL,
     FONT_STACK,
     FONT_SIZE_BASE,
     FONT_SIZE_SMALL,
@@ -33,6 +36,9 @@ def css() -> str:
     """The full stylesheet as a <style> element."""
     return f"""
 <style>
+/* Web fonts: @import must precede every other rule. */
+@import url("{FONT_IMPORT_URL}");
+
 :root {{
     --ink: {INK};
     --ink-muted: {INK_MUTED};
@@ -59,11 +65,19 @@ def css() -> str:
     font-size: {FONT_SIZE_BASE};
     line-height: {LINE_HEIGHT};
     color: {INK};
+    font-feature-settings: {FONT_FEATURES};
 }}
 .stApp h1, .stApp h2, .stApp h3 {{
     color: {INK};
+    font-family: {FONT_HEADINGS};
     font-weight: {WEIGHT_BOLD};
     letter-spacing: -0.01em;
+}}
+/* The page title reads as a document heading, not a dashboard label. */
+.stApp h1 {{
+    font-size: 2.1rem;
+    line-height: 1.2;
+    letter-spacing: -0.015em;
 }}
 .stApp p, .stApp li {{
     color: {INK};
@@ -137,7 +151,7 @@ def css() -> str:
     outline-offset: 2px;
 }}
 
-/* Accessibility: honour reduced-motion preferences — no transitions
+/* Accessibility: honour reduced-motion preferences: no transitions
    for users who have asked the OS for them. */
 @media (prefers-reduced-motion: reduce) {{
     .stApp *, .stApp *::before, .stApp *::after {{
@@ -148,7 +162,7 @@ def css() -> str:
     }}
 }}
 
-/* Accessibility: high-contrast forced-colours mode — restore the
+/* Accessibility: high-contrast forced-colours mode: restore the
    borders that component backgrounds would otherwise hide. */
 @media (forced-colors: active) {{
     .moneta-card, .moneta-status, .moneta-footer, .moneta-banner {{

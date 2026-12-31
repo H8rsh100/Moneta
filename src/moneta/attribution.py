@@ -11,7 +11,7 @@ Implements the allocation described in the MHA SOP of 2 January 2026:
 Guardrails, enforced by construction:
 
 * Every share is returned inside an ``Attribution`` record that carries its
-  SOP label and a reason string — the engine cannot emit a bare number.
+  SOP label and a reason string; the engine cannot emit a bare number.
 * The mixing assumption used is recorded on the report and rendered as a
   footer on every result.
 * The engine suggests; the investigating officer decides. Nothing here is a

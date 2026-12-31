@@ -46,7 +46,7 @@ def render(scenario: Scenario, ctx: AppContext) -> None:
         assumption_footer(report.assumption_footer), unsafe_allow_html=True
     )
 
-    # Result cards: every share visible beside its label and reason —
+    # Result cards: every share visible beside its label and reason;
     # nothing hidden behind an expander.
     columns = st.columns(2)
     for index, a in enumerate(report.attributions):
@@ -59,5 +59,5 @@ def render(scenario: Scenario, ctx: AppContext) -> None:
         st.warning(
             f"Unallocated under the cap setting: "
             f"{inr(report.unallocated_paise)}. "
-            "Not redistributed — residual allocation is an IO decision."
+            "Not redistributed: residual allocation is an IO decision."
         )

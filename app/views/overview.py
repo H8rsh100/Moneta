@@ -66,7 +66,7 @@ siphoned to layer-3 cash-out accounts before a seizure was marked,
 leaving **{inr(scenario.pool_balance_paise)}** available.
 
 Ground truth for this synthetic run records exactly how much of each
-victim's money reached the pool — attribution output can therefore be
+victim's money reached the pool, so attribution output can be
 scored against reality.
 """
     )
@@ -89,5 +89,5 @@ scored against reality.
         st.caption(
             f"Siphoned before seizure: "
             f"{inr(scenario.ground_truth.siphoned_paise)}. "
-            "Synthetic data — not for operational use."
+            "Synthetic data. Not for operational use."
         )

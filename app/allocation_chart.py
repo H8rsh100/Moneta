@@ -2,7 +2,7 @@
 
 Shows each claimant's suggested share as one horizontal bar, coloured by
 SOP state, so the shape of the allocation is legible before any figure is
-read. Exact amounts live in hover text and in the claimant cards — the
+read. Exact amounts live in hover text and in the claimant cards; the
 axis carries no bare numbers.
 """
 

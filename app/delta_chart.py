@@ -33,7 +33,7 @@ def _delta_tokens(delta_paise: int):
 def build_share_comparison(result: RecomputeResult) -> go.Figure:
     """Grouped bars: each claimant's share before and after recomputation.
 
-    Exact figures live in hover and in the delta annotations — the axis
+    Exact figures live in hover and in the delta annotations: the axis
     carries no bare western-grouped numbers that could be misread as the
     SOP's own output.
     """

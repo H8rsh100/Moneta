@@ -6,8 +6,8 @@ so offered with due justifications", and that all efforts should be made to
 reach consensus about the share of each victim.
 
 This module records those decisions. It enforces the SOP's "due
-justifications" requirement — a decision cannot be recorded without one —
-and timestamps every entry so that time-to-consensus can be measured against
+justifications" requirement: a decision cannot be recorded without one. It
+timestamps every entry so that time-to-consensus can be measured against
 the manual baseline. Moneta records the decision; it never makes it.
 """
 

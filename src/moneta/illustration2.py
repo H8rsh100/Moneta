@@ -2,7 +2,7 @@
 
 Source: Ministry of Home Affairs, "Standard Operating Procedure (SOP) for
 NCRP-CFCFRMS, Custody, Restoration of Money and Grievance Redressal",
-2 January 2026, Annexure V, Illustration 2 — "Multiple Complaints reported
+2 January 2026, Annexure V, Illustration 2: "Multiple Complaints reported
 against a given mule account, where Attribution is not possible: Pro-rata
 restoration". The illustration is also reproduced in the annexure to the
 order of the Supreme Court dated 10 September 2026.

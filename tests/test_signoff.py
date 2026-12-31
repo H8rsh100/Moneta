@@ -22,7 +22,7 @@ def test_records_a_justified_decision():
 
 
 def test_rejects_missing_justification():
-    """The SOP requires 'due justifications' — an empty box must fail."""
+    """The SOP requires 'due justifications': an empty box must fail."""
     log = SignOffLog()
     with pytest.raises(ValueError, match="justification"):
         log.record("IO-MH", "Maharashtra", "agree", "   ", recorded_at=T0)

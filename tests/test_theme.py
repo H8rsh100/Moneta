@@ -36,7 +36,7 @@ def test_delta_pairs_meet_wcag_aa():
 def test_engine_labels_map_to_states():
     assert theme.state_for_label("reasonably attributed") is STATE_ATTRIBUTED
     assert theme.state_for_label("commingled - pro-rata") is STATE_PRO_RATA
-    assert theme.state_for_label("commingled — pro-rata") is STATE_PRO_RATA
+    assert theme.state_for_label("commingled \u2014 pro-rata") is STATE_PRO_RATA
 
 
 def test_unknown_label_falls_back_to_disputed():

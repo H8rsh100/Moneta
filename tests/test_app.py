@@ -1,6 +1,6 @@
 """Headless smoke tests for the Phase 1 application shell.
 
-Uses Streamlit's own AppTest framework — no browser required.
+Uses Streamlit's own AppTest framework: no browser required.
 """
 
 from pathlib import Path
@@ -32,7 +32,7 @@ def test_attribution_tab_shows_labelled_table_and_footer():
     # At minimum: ground-truth table, trail table, accounts table,
     # attribution table.
     assert len(at.dataframe) >= 4
-    # The assumption footer must appear on the result surface — as the
+    # The assumption footer must appear on the result surface: as the
     # named footer component, not plain caption text.
     surfaces = [m.value for m in at.markdown] + [c.value for c in at.caption]
     assert any("Mixing assumption" in s for s in surfaces)
@@ -57,7 +57,7 @@ def test_overview_shows_the_sop_state_legend():
     surfaces = [m.value for m in at.markdown]
     legend = next(s for s in surfaces if "SOP states" in s)
     assert "Reasonably attributed" in legend
-    assert "Commingled — pro-rata" in legend
+    assert "Commingled - pro-rata" in legend
     assert "Disputed" in legend
 
 

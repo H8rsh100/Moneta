@@ -12,7 +12,7 @@ Scenario shape:
   layer-2 pool account, possibly routed through an intermediate;
 * the pool is partially siphoned to layer-3 accounts, then seized, leaving
   an available balance;
-* each victim files a complaint with a receive timestamp — including at
+* each victim files a complaint with a receive timestamp, including at
   least one complaint that arrives after the others, which drives the
   recompute demo.
 
@@ -104,7 +104,7 @@ class Scenario:
         return self.ground_truth.pool_balance_paise
 
     def claims_in_arrival_order(self) -> list[ClaimInput]:
-        """Claims sorted by complaint arrival — the engine's input."""
+        """Claims sorted by complaint arrival: the engine's input."""
         ordered = sorted(self.complaints, key=lambda c: c.received_at)
         return [
             ClaimInput(claimant=c.victim_id, disputed_paise=c.claimed_paise)
@@ -112,7 +112,7 @@ class Scenario:
         ]
 
     def complaints_up_to(self, cutoff: datetime) -> tuple[Complaint, ...]:
-        """Complaints received at or before ``cutoff`` — drives the
+        """Complaints received at or before ``cutoff``: drives the
         late-complaint recompute demo."""
         return tuple(c for c in self.complaints if c.received_at <= cutoff)
 
