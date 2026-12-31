@@ -74,13 +74,16 @@ def masthead(title: str, subtitle: str, reference: str,
         f'">'
         f"{escape(reference)}"
         "</span>"
-        + serial
+        + (f'<span style="color:{BORDER};">{" | "}</span>' + serial
+           if serial else "")
     )
     rosette = (
         '<div aria-hidden="true" style="'
-        f"flex:0 0 auto;line-height:0;margin-top:{SPACING['xs']};"
+        f"flex:0 0 auto;line-height:0;"
+        f"padding-left:{SPACING['lg']};"
         f'">'
-        + guilloche_rosette(size=120, rings=4, colour=ACCENT)
+        + guilloche_rosette(size=116, rings=7, colour=ACCENT,
+                            core=True)
         + "</div>"
     )
     parts = [
@@ -89,32 +92,39 @@ def masthead(title: str, subtitle: str, reference: str,
         f"padding-bottom:{SPACING['md']};"
         f"margin-bottom:{SPACING['lg']};"
         f'">',
-        '<div style="'
-        f"display:flex;align-items:flex-start;"
-        f"justify-content:space-between;gap:{SPACING['lg']};"
-        f'">',
-        '<div style="flex:1;min-width:0;">',
+        # Rule one: wordmark left, SOP dateline right.
         '<div style="'
         f"display:flex;align-items:baseline;flex-wrap:wrap;"
-        f"gap:{SPACING['lg']};"
+        f"justify-content:space-between;"
+        f"gap:{SPACING['sm']} {SPACING['lg']};"
+        f"padding-bottom:{SPACING['sm']};"
+        f"border-bottom:1px solid {BORDER};"
         f'">',
         '<span style="'
         f"font-family:{FONT_HEADINGS};font-weight:{WEIGHT_BOLD};"
-        f"font-size:15px;letter-spacing:0.14em;text-transform:uppercase;"
+        f"font-size:17px;letter-spacing:0.2em;text-transform:uppercase;"
         f"color:{ACCENT};"
         f'">Moneta</span>',
         dateline,
         "</div>",
+        # Rule two: title and rosette side by side.
+        '<div style="'
+        f"display:flex;align-items:flex-start;"
+        f"justify-content:space-between;gap:{SPACING['lg']};"
+        f'margin-top:{SPACING["md"]};'
+        f'">',
+        '<div style="flex:1;min-width:0;">',
         '<h1 style="'
         f"font-family:{FONT_HEADINGS};font-weight:{WEIGHT_BOLD};"
         f"font-size:32px;line-height:1.15;letter-spacing:-0.015em;"
-        f"color:{INK};margin:{SPACING['md']} 0 {SPACING['xs']};"
+        f"color:{INK};margin:0 0 {SPACING['sm']};"
         f'">',
         escape(title),
         "</h1>",
         '<p style="'
         f"color:{INK_MUTED};font-size:{FONT_SIZE_BASE};"
         f"line-height:{LINE_HEIGHT};margin:0;"
+        f'max-width:62ch;"'
         f'">',
         escape(subtitle),
         "</p>",

@@ -43,6 +43,14 @@ def test_rings_alternate_petals_and_opacity():
     assert opacities == ["0.85", "0.5", "0.85", "0.5"]
 
 
+def test_rosette_core_adds_medallion_circles():
+    plain = guilloche_rosette(size=96, rings=3)
+    sealed = guilloche_rosette(size=96, rings=3, core=True)
+    assert plain.count("<circle") == 0
+    assert sealed.count("<circle") == 2
+    assert sealed.startswith("<svg")
+
+
 def test_rosette_rejects_absurd_dimensions():
     with pytest.raises(ValueError):
         guilloche_rosette(size=8)

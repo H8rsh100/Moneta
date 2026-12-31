@@ -36,12 +36,14 @@ def _hypotrochoid(cx: float, cy: float, radius: int, petals: int,
 
 
 def guilloche_rosette(size: int = 132, rings: int = 4,
-                      colour: str = DEFAULT_COLOUR) -> str:
+                      colour: str = DEFAULT_COLOUR,
+                      core: bool = False) -> str:
     """A concentric guilloche rosette as a self-contained SVG.
 
     Rings alternate petal counts (6, 8, 10, ...) and opacity so the
     interference pattern reads as engraved lathe work rather than
-    concentric circles.
+    concentric circles. With ``core=True`` a small milled medallion
+    closes the centre, as on a share certificate seal.
     """
     if size < 32:
         raise ValueError("rosette must be at least 32px")
@@ -64,6 +66,13 @@ def guilloche_rosette(size: int = 132, rings: int = 4,
             f'<polyline points="{points}" fill="none" stroke="{colour}" '
             f'stroke-width="0.6" opacity="{opacity}"/>'
         )
+    if core:
+        for radius, stroke in ((size * 0.085, 1.1), (size * 0.055, 0.6)):
+            body.append(
+                f'<circle cx="{cx}" cy="{cy}" r="{radius:.1f}" '
+                f'fill="none" stroke="{colour}" '
+                f'stroke-width="{stroke}" opacity="0.8"/>'
+            )
     return (
         f'<svg width="{size}" height="{size}" viewBox="0 0 {size} {size}" '
         f'aria-hidden="true" focusable="false">'
