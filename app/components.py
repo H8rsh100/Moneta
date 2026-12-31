@@ -191,9 +191,11 @@ def claimant_card(share: Attribution) -> str:
         f'">'
         '<div style="'
         "display:flex;justify-content:space-between;"
-        f"align-items:center;gap:{SPACING['sm']};margin-bottom:{SPACING['sm']};"
+        "flex-wrap:wrap;align-items:center;"
+        f"gap:{SPACING['sm']};margin-bottom:{SPACING['sm']};"
         f'">'
-        f'<strong style="color:{INK};font-size:{FONT_SIZE_BASE};">'
+        f'<strong style="color:{INK};font-size:{FONT_SIZE_BASE};'
+        f'overflow-wrap:anywhere;">'
         f"{escape(share.claimant)}</strong>"
         f"{state_chip(share.label)}"
         "</div>"
