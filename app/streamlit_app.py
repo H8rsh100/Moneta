@@ -17,6 +17,7 @@ if str(APP_DIR) not in sys.path:
 
 import streamlit as st
 
+import styles
 from context import AppContext
 from moneta.attribution import Assumption
 from moneta.generator import generate
@@ -28,6 +29,8 @@ st.set_page_config(
     layout="wide",
     initial_sidebar_state="expanded",
 )
+
+styles.inject()
 
 ASSUMPTION_LABELS = {
     "FIFO — complaint order (SOP default)": Assumption.FIFO,
