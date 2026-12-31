@@ -51,7 +51,7 @@ def render(scenario: Scenario, ctx: AppContext) -> None:
                 }
                 for a in result.before.attributions
             ],
-            use_container_width=True,
+            width="stretch",
             hide_index=True,
         )
         st.markdown(
@@ -69,7 +69,7 @@ def render(scenario: Scenario, ctx: AppContext) -> None:
                 }
                 for a in result.after.attributions
             ],
-            use_container_width=True,
+            width="stretch",
             hide_index=True,
         )
         st.markdown(
@@ -81,7 +81,7 @@ def render(scenario: Scenario, ctx: AppContext) -> None:
         st.info(result.summary)
         st.plotly_chart(
             build_share_comparison(result),
-            use_container_width=True,
+            width="stretch",
             theme=None,
             config={"displaylogo": False},
         )

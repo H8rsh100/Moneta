@@ -32,7 +32,7 @@ def render(scenario: Scenario, ctx: AppContext) -> None:
         }
         for a in report.attributions
     ]
-    st.dataframe(table_rows, use_container_width=True, hide_index=True)
+    st.dataframe(table_rows, width="stretch", hide_index=True)
 
     st.markdown(
         assumption_footer(report.assumption_footer), unsafe_allow_html=True

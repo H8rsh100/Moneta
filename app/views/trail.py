@@ -14,7 +14,7 @@ def render(scenario: Scenario, ctx: AppContext) -> None:
     st.markdown("**Money trail**")
     st.plotly_chart(
         build_trail_figure(scenario),
-        use_container_width=True,
+        width="stretch",
         theme=None,
         config={"displaylogo": False},
     )
@@ -35,7 +35,7 @@ def render(scenario: Scenario, ctx: AppContext) -> None:
         }
         for tx in scenario.transactions
     ]
-    st.dataframe(trail_rows, use_container_width=True, hide_index=True)
+    st.dataframe(trail_rows, width="stretch", hide_index=True)
 
     st.markdown("**Accounts**")
     account_rows = [
@@ -48,4 +48,4 @@ def render(scenario: Scenario, ctx: AppContext) -> None:
         }
         for a in scenario.accounts
     ]
-    st.dataframe(account_rows, use_container_width=True, hide_index=True)
+    st.dataframe(account_rows, width="stretch", hide_index=True)

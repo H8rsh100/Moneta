@@ -98,7 +98,7 @@ def render(scenario: Scenario, ctx: AppContext) -> None:
                 }
                 for e in log.entries
             ],
-            use_container_width=True,
+            width="stretch",
             hide_index=True,
         )
         if st.button("Reset sign-off log"):

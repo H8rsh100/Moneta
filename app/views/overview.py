@@ -85,7 +85,7 @@ scored against reality.
             }
             for v, a in sorted(scenario.ground_truth.contributions_paise.items())
         ]
-        st.dataframe(truth_rows, use_container_width=True, hide_index=True)
+        st.dataframe(truth_rows, width="stretch", hide_index=True)
         st.caption(
             f"Siphoned before seizure: "
             f"{inr(scenario.ground_truth.siphoned_paise)}. "
