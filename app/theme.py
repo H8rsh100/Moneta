@@ -78,6 +78,29 @@ DELTA_UP = StateTokens(key="delta-up", label="Increase", fg="#14532D", bg="#DCFC
 DELTA_DOWN = StateTokens(key="delta-down", label="Decrease", fg="#7F1D1D", bg="#FEE2E2", accent="#B91C1C")
 DELTA_FLAT = StateTokens(key="delta-flat", label="Unchanged", fg="#334155", bg="#F1F5F9", accent="#64748B")
 
+# Categorical palette for victim money routes in the trail graph. Each
+# colour is dark enough (>= 3:1 against paper) to read as a line, and the
+# sequence is distinguishable under the common colour-vision deficiencies
+# by alternating hue and lightness.
+ROUTE_PALETTE: tuple[str, ...] = (
+    "#1E3A8A",  # navy
+    "#B45309",  # amber
+    "#0F766E",  # teal
+    "#BE123C",  # rose
+    "#0369A1",  # sky
+    "#4D7C0F",  # olive
+    "#7C3AED",  # violet
+    "#9F1239",  # crimson
+)
+
+# Node colours by account kind, for the trail graph.
+NODE_COLOURS: dict[str, str] = {
+    "victim": "#1E3A8A",
+    "mule": "#B45309",
+    "pool": "#B91C1C",
+    "cashout": "#64748B",
+}
+
 
 def _normalise(label: str) -> str:
     """Lowercase and normalise typographic dashes for label lookup."""
