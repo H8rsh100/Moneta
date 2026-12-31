@@ -54,9 +54,32 @@ April 2021 and November 2025, CFCFRMS prevented ₹7,647 crore of the reported
 ```
 docs/            Project record: ideation log, SOP notes
 src/moneta/      Core package — dataset, generator, attribution, recompute
-app/             Streamlit application shell
+app/             Streamlit application
+  streamlit_app.py   Page shell: sidebar controls and view dispatch
+  theme.py           Design tokens (colour, type, spacing) + WCAG helpers
+  styles.py          Token-driven stylesheet, including accessibility rules
+  components.py      Shared components: state chips, result cards, footers
+  views/             One module per tab (overview, trail, attribution, …)
+  graph_view.py      Layered money-trail graph
+  allocation_chart.py / delta_chart.py   Result charts
 tests/           Pytest suite, including the Annexure V reproduction test
 ```
+
+## Interface
+
+The interface is built for a formal, government-facing audience:
+
+- **SOP vocabulary first.** The three attribution states — reasonably
+  attributed, commingled → pro-rata, disputed — are defined in a legend on
+  the overview and carried as colour-coded chips beside every figure.
+- **No bare numbers.** Shares appear in result cards with their label,
+  reason string and claim figures; chart axes carry no standalone amounts.
+- **One palette, one stylesheet.** All colour, typography and spacing come
+  from `app/theme.py`; `tests/test_theme.py` validates every foreground/
+  background pair against WCAG AA contrast.
+- **Accessibility.** Visible keyboard focus, reduced-motion support and
+  forced-colours (high-contrast) borders are declared in `app/styles.py`
+  and covered by `tests/test_styles.py`.
 
 ## Development
 
@@ -70,4 +93,6 @@ streamlit run app/streamlit_app.py
 
 ## Status
 
-Phase 1 — core engine and validation suite under construction.
+Phase 1 — core engine and validation suite: complete.
+Phase 2 — interface pass (design tokens, state components, trail graph,
+result charts, accessibility): in progress.
