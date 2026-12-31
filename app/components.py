@@ -37,7 +37,7 @@ def state_chip(label: str) -> str:
         f"border:1px solid {tokens.accent};"
         f"font-size:{FONT_SIZE_SMALL};"
         f"font-weight:{WEIGHT_MEDIUM};"
-        "white-space:nowrap;">"
+        'white-space:nowrap;">'
         f"{escape(display)}"
         "</span>"
     )
