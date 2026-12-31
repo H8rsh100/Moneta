@@ -44,6 +44,14 @@ def test_trail_tab_renders_the_graph():
     assert len(at.get("plotly_chart")) >= 1
 
 
+def test_recompute_tab_renders_the_comparison_chart():
+    at = _app()
+    at.run()
+    assert not at.exception
+    # Trail graph + recompute comparison.
+    assert len(at.get("plotly_chart")) >= 2
+
+
 def test_signoff_rejects_missing_justification():
     at = _app()
     at.run()

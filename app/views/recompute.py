@@ -4,6 +4,7 @@ import streamlit as st
 
 from components import inr
 from context import AppContext
+from delta_chart import build_share_comparison
 from moneta.attribution import ClaimInput
 from moneta.generator import Scenario
 from moneta.recompute import recompute
@@ -72,6 +73,12 @@ def render(scenario: Scenario, ctx: AppContext) -> None:
 
     if result.has_changes:
         st.info(result.summary)
+        st.plotly_chart(
+            build_share_comparison(result),
+            use_container_width=True,
+            theme=None,
+            config={"displaylogo": False},
+        )
         for change in sorted(
             result.changes, key=lambda c: abs(c.delta_paise), reverse=True
         ):
