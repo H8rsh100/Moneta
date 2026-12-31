@@ -32,9 +32,10 @@ def test_attribution_tab_shows_labelled_table_and_footer():
     # At minimum: ground-truth table, trail table, accounts table,
     # attribution table.
     assert len(at.dataframe) >= 4
-    # The assumption footer must be rendered as a caption somewhere.
-    captions = [c.value for c in at.caption]
-    assert any("Mixing assumption" in c for c in captions)
+    # The assumption footer must appear on the result surface — as the
+    # named footer component, not plain caption text.
+    surfaces = [m.value for m in at.markdown] + [c.value for c in at.caption]
+    assert any("Mixing assumption" in s for s in surfaces)
 
 
 def test_trail_tab_renders_the_graph():

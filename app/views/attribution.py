@@ -2,7 +2,7 @@
 
 import streamlit as st
 
-from components import claimant_card, inr
+from components import assumption_footer, claimant_card, inr
 from context import AppContext
 from moneta.attribution import attribute
 from moneta.generator import Scenario
@@ -34,7 +34,9 @@ def render(scenario: Scenario, ctx: AppContext) -> None:
     ]
     st.dataframe(table_rows, use_container_width=True, hide_index=True)
 
-    st.caption(report.assumption_footer)
+    st.markdown(
+        assumption_footer(report.assumption_footer), unsafe_allow_html=True
+    )
 
     # Result cards: every share visible beside its label and reason —
     # nothing hidden behind an expander.

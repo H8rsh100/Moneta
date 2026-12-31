@@ -3,6 +3,7 @@
 import dataclasses
 
 from components import (
+    assumption_footer,
     change_card,
     claimant_card,
     consensus_status,
@@ -13,12 +14,14 @@ from components import (
 from moneta.attribution import Attribution
 from moneta.recompute import ShareChange
 from theme import (
+    ACCENT,
     DELTA_DOWN,
     DELTA_FLAT,
     DELTA_UP,
     STATE_ATTRIBUTED,
     STATE_DISPUTED,
     STATE_PRO_RATA,
+    SURFACE,
 )
 
 
@@ -170,3 +173,20 @@ def test_consensus_status_escapes_io_names():
     )
     assert "<img" not in html
     assert "&lt;img" in html
+
+
+def test_assumption_footer_is_a_named_surface():
+    """Every result must carry the assumption + scope note; the footer is
+    a component so no view can render a figure without it by accident."""
+    text = "Mixing assumption: FIFO balance consumption."
+    html = assumption_footer(text)
+    assert "moneta-footer" in html
+    assert text in html
+    assert SURFACE in html
+    assert ACCENT in html
+
+
+def test_assumption_footer_escapes_text():
+    html = assumption_footer("<script>alert('x')</script>")
+    assert "<script>" not in html
+    assert "&lt;script&gt;" in html

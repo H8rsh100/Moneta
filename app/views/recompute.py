@@ -2,7 +2,7 @@
 
 import streamlit as st
 
-from components import change_card, inr
+from components import assumption_footer, change_card, inr
 from context import AppContext
 from delta_chart import build_share_comparison
 from moneta.attribution import ClaimInput
@@ -54,7 +54,10 @@ def render(scenario: Scenario, ctx: AppContext) -> None:
             use_container_width=True,
             hide_index=True,
         )
-        st.caption(result.before.assumption_footer)
+        st.markdown(
+            assumption_footer(result.before.assumption_footer),
+            unsafe_allow_html=True,
+        )
     with right:
         st.markdown(f"**After** (all {n} complaints)")
         st.dataframe(
@@ -69,7 +72,10 @@ def render(scenario: Scenario, ctx: AppContext) -> None:
             use_container_width=True,
             hide_index=True,
         )
-        st.caption(result.after.assumption_footer)
+        st.markdown(
+            assumption_footer(result.after.assumption_footer),
+            unsafe_allow_html=True,
+        )
 
     if result.has_changes:
         st.info(result.summary)

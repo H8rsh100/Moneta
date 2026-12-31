@@ -6,6 +6,7 @@ from moneta.attribution import Attribution
 from moneta.money import format_inr
 from moneta.recompute import ShareChange
 from theme import (
+    ACCENT,
     BORDER,
     DELTA_DOWN,
     DELTA_FLAT,
@@ -22,6 +23,7 @@ from theme import (
     STATE_ATTRIBUTED,
     STATE_DISPUTED,
     STATE_PRO_RATA,
+    SURFACE,
     WEIGHT_BOLD,
     WEIGHT_MEDIUM,
     is_known_label,
@@ -263,5 +265,25 @@ def consensus_status(
         f'">'
         f"{body}"
         "</div>"
+        "</div>"
+    )
+
+
+def assumption_footer(text: str) -> str:
+    """The assumption-and-scope footer, identical on every result surface.
+
+    Any figure rendered without this footer would break the project's
+    guardrail, so the footer is a named component rather than ad-hoc
+    caption text in each view.
+    """
+    return (
+        '<div class="moneta-footer" style="'
+        f"background:{SURFACE};border:1px solid {BORDER};"
+        f"border-left:4px solid {ACCENT};"
+        f"border-radius:{RADIUS};padding:{SPACING['md']} {SPACING['lg']};"
+        f"color:{INK_MUTED};font-size:{FONT_SIZE_SMALL};"
+        f"line-height:{LINE_HEIGHT};margin-top:{SPACING['sm']};"
+        f'margin-bottom:{SPACING["md"]};">'
+        f"{escape(text)}"
         "</div>"
     )
