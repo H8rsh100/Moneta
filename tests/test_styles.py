@@ -62,6 +62,39 @@ def test_tables_render_as_ruled_ledger():
     assert '[data-testid="stDataFrame"] thead tr th' in css
     assert "border-bottom: 2px solid" in css
     assert "nth-child(even)" in css  # zebra banding for wide rows
+    # Headers and cells wrap, so a five-column table fits without
+    # pushing the reader into a horizontal scroll.
+    start = css.index('[data-testid="stDataFrame"] thead tr th')
+    assert "white-space: normal" in css[start : css.index("}", start)]
+
+
+def test_headline_figures_hang_from_their_own_rule():
+    """Each figure is ruled from the top and set on the six-unit grid."""
+    assert ".moneta-figures" in css
+    assert "grid-template-columns: repeat(6, minmax(0, 1fr))" in css
+    assert ".moneta-figure-value" in css
+    assert "font-feature-settings" in css  # money aligns on the digit
+
+
+def test_figure_strip_reflows_on_narrow_viewports():
+    """Below 900px the strip falls back to two single-unit columns."""
+    assert "@media (max-width: 900px)" in css
+    assert "grid-column: span 1 !important" in css
+
+
+def test_navigation_wraps_rather_than_scrolling():
+    """Every section label stays on screen instead of scrolling away."""
+    assert '[role="tablist"]' in css
+    assert "flex-wrap: wrap" in css
+    assert "overflow: visible" in css
+
+
+def test_report_body_keeps_its_measure_on_a_small_laptop():
+    """Side margins pull in from the framework default above 900px."""
+    assert '[data-testid="stMainBlockContainer"]' in css
+    start = css.index("@media (min-width: 901px)")
+    block = css[start : css.index("}", css.index("}", start) + 1)]
+    assert "padding-left: 48px" in block
 
 
 def test_no_unescaped_braces_leak_from_f_strings():

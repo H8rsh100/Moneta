@@ -16,6 +16,7 @@ from theme import (
     ACCENT_SOFT,
     BORDER,
     BORDER_WIDTH,
+    FIGURE_GRID_UNITS,
     FONT_FEATURES,
     FONT_HEADINGS,
     FONT_IMPORT_URL,
@@ -67,7 +68,18 @@ def css() -> str:
     --state-disputed-fg: {STATE_DISPUTED.fg};
 }}
 
-/* Page: paper white, one grotesque, tight display setting */
+/* Page: paper white, one grotesque, tight display setting.
+   Side margins are pulled in from the framework default so the report
+   body keeps its measure on a small laptop; the grid is the point. */
+[data-testid="stMainBlockContainer"] {{
+    background: {PAPER};
+}}
+@media (min-width: 901px) {{
+    [data-testid="stMainBlockContainer"] {{
+        padding-left: {SPACING["3xl"]};
+        padding-right: {SPACING["3xl"]};
+    }}
+}}
 .stApp {{
     font-family: {FONT_STACK};
     font-size: {FONT_SIZE_BASE};
@@ -112,11 +124,16 @@ def css() -> str:
 }}
 
 /* Navigation: tracked capitals hanging from a black rule, the active
-   tab struck in signal red where it meets the rule. */
+   tab struck in signal red where it meets the rule. The strip wraps
+   rather than scrolling, so every section stays visible at once. */
 [role="tablist"] {{
     border-bottom: 1px solid {INK};
     gap: {SPACING["xl"]};
     padding-left: 0;
+    flex-wrap: wrap;
+    row-gap: {SPACING["sm"]};
+    height: auto;
+    overflow: visible;
 }}
 [role="tab"] {{
     position: relative;
@@ -160,6 +177,7 @@ def css() -> str:
 [data-testid="stDataFrame"] table,
 [data-testid="stTable"] table {{
     font-family: {FONT_STACK};
+    font-size: 12.5px;
     font-feature-settings: {FONT_FEATURES};
 }}
 [data-testid="stDataFrame"] thead tr th,
@@ -172,6 +190,9 @@ def css() -> str:
     text-transform: uppercase;
     letter-spacing: 0.06em;
     border-bottom: 2px solid {ACCENT};
+    /* Headers wrap rather than forcing the table to scroll sideways. */
+    white-space: normal;
+    vertical-align: bottom;
 }}
 [data-testid="stDataFrame"] tbody tr:nth-child(even),
 [data-testid="stTable"] tbody tr:nth-child(even) {{
@@ -181,6 +202,7 @@ def css() -> str:
 [data-testid="stTable"] tbody tr td {{
     border-bottom: 1px solid {BORDER};
     color: {INK};
+    white-space: normal;
 }}
 [data-testid="stDataFrame"] tbody tr:hover,
 [data-testid="stTable"] tbody tr:hover {{
@@ -220,26 +242,48 @@ def css() -> str:
     color: {ACCENT};
 }}
 
-/* Headline metrics: a heavy rule, then the figure. No box. */
-[data-testid="stMetric"] {{
-    background: transparent;
-    border: none;
+/* Headline figures: each cell hangs from its own heavy rule on a
+   six-unit grid, so a count can be set at display scale while a rupee
+   amount keeps the room it needs to print in full. */
+.moneta-figures {{
+    display: grid;
+    grid-template-columns: repeat({FIGURE_GRID_UNITS}, minmax(0, 1fr));
+    gap: {SPACING["xl"]} {SPACING["lg"]};
+    margin: 0 0 {SPACING["xl"]};
+}}
+.moneta-figure {{
     border-top: 2px solid {INK};
     border-radius: {RADIUS};
-    padding: {SPACING["md"]} 0 0;
+    padding-top: {SPACING["sm"]};
+    min-width: 0;
 }}
-[data-testid="stMetricValue"] {{
+.moneta-figure-label {{
+    color: {INK_MUTED};
+    font-size: {FONT_SIZE_SMALL};
+    font-weight: {WEIGHT_MEDIUM};
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}}
+.moneta-figure-value {{
     color: {INK};
-    font-family: {FONT_STACK};
+    font-family: {FONT_HEADINGS};
     font-feature-settings: {FONT_FEATURES};
     font-weight: {WEIGHT_BOLD};
     letter-spacing: -0.02em;
+    line-height: 1.1;
+    margin-top: {SPACING["xs"]};
 }}
-[data-testid="stMetricLabel"] {{
-    color: {INK_MUTED};
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    font-size: {FONT_SIZE_SMALL};
+/* Narrow viewports: two columns of full-width cells, one unit each. */
+@media (max-width: 900px) {{
+    .moneta-figures {{
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }}
+    .moneta-figure {{
+        grid-column: span 1 !important;
+    }}
+    .moneta-figure-value {{
+        font-size: 26px !important;
+    }}
 }}
 
 /* Result cards: hairline separation, flat, a faint field on hover */
