@@ -5,7 +5,7 @@ from html import escape
 from moneta.attribution import Attribution
 from moneta.money import format_inr
 from moneta.recompute import ShareChange
-from security_print import guilloche_rosette, microtext, serial_number
+from marks import mark_for_seed, meta_rule, serial_number
 from theme import (
     ACCENT,
     BORDER,
@@ -13,7 +13,6 @@ from theme import (
     DELTA_FLAT,
     DELTA_UP,
     FONT_HEADINGS_INLINE,
-    FONT_MONO_INLINE,
     FONT_SIZE_BASE,
     FONT_SIZE_SMALL,
     INK,
@@ -22,7 +21,6 @@ from theme import (
     RADIUS,
     RADIUS_PILL,
     SPACING,
-    STAMP,
     STATE_ATTRIBUTED,
     STATE_DISPUTED,
     STATE_PRO_RATA,
@@ -41,102 +39,85 @@ def inr(paise: int) -> str:
 
 
 def stamp(text: str) -> str:
-    """A crimson rubber stamp for standing notices.
+    """A signal-red block for standing notices.
 
-    Rotated, monospaced and uppercase: the visual language of an
-    official file, used only for disclaimers that must not be missed.
-    Text is HTML-escaped.
+    Solid red field, white tracked capitals, square corners: the visual
+    language of a printed Swiss poster, used only for disclaimers that
+    must not be missed. Text is HTML-escaped.
     """
     return f'<span class="moneta-stamp">{escape(text)}</span>'
 
 
 def masthead(title: str, subtitle: str, reference: str,
              seed: int | None = None) -> str:
-    """The document masthead: wordmark, title, SOP reference, serial.
+    """The masthead: identity bar, heavy rule, title, grid mark, meta.
 
-    Styled as the head of an engraved certificate: a guilloche rosette
-    at the right, the SOP reference as a small-caps dateline, a
-    scenario serial so any screenshot traces back to its seed, and a
-    microprinting rule closing the block.
+    Swiss Report treatment. The wordmark and SOP reference share one
+    tracked line; a heavy black rule closes it; the title hangs flush
+    left beneath with a modular grid mark at the right, whose red cell is
+    chosen by the scenario seed; a tracked meta line carries the file
+    serial so any screenshot traces back to the scenario that made it.
     """
-    serial = ""
-    if seed is not None:
-        serial = (
-            f'<div style="'
-            f"font-family:{FONT_MONO_INLINE};font-size:{FONT_SIZE_SMALL};"
-            f"letter-spacing:0.1em;color:{INK_MUTED};"
-            f"margin-top:{SPACING['xs']};"
-            f'text-align:right;">'
-            f"{escape(serial_number(seed))}"
-            "</div>"
-        )
-    dateline = (
-        '<div style="text-align:right;">'
-        '<span style="'
-        f"font-size:{FONT_SIZE_SMALL};letter-spacing:0.08em;"
-        f"text-transform:uppercase;color:{INK_MUTED};"
-        f"white-space:nowrap;"
-        f'">'
-        f"{escape(reference)}"
-        "</span>"
-        + serial
-        + "</div>"
-    )
-    rosette = (
+    mark = (
         '<div aria-hidden="true" style="'
-        f"flex:0 0 auto;line-height:0;"
-        f"padding-left:{SPACING['lg']};"
+        f"flex:0 0 auto;line-height:0;padding-left:{SPACING['lg']};"
         f'">'
-        + guilloche_rosette(size=116, rings=7, colour=ACCENT,
-                            core=True)
+        + mark_for_seed(seed, size=96)
         + "</div>"
     )
+    meta_items = ["Process 2", "Synthetic data only"]
+    if seed is not None:
+        meta_items.insert(0, serial_number(seed))
     parts = [
         '<header class="moneta-masthead" style="'
-        f"border-bottom:2px solid {ACCENT};"
-        f"padding-bottom:{SPACING['md']};"
         f"margin-bottom:{SPACING['lg']};"
         f'">',
-        # Rule one: wordmark left, SOP dateline right.
+        # Identity bar: wordmark left, SOP reference right.
         '<div style="'
         f"display:flex;align-items:baseline;flex-wrap:wrap;"
         f"justify-content:space-between;"
         f"gap:{SPACING['sm']} {SPACING['lg']};"
-        f"padding-bottom:{SPACING['sm']};"
-        f"border-bottom:1px solid {BORDER};"
         f'">',
         '<span style="'
         f"font-family:{FONT_HEADINGS_INLINE};font-weight:{WEIGHT_BOLD};"
-        f"font-size:17px;letter-spacing:0.2em;text-transform:uppercase;"
+        f"font-size:15px;letter-spacing:0.2em;text-transform:uppercase;"
         f"color:{ACCENT};"
         f'">Moneta</span>',
-        dateline,
+        '<span style="'
+        f"font-size:{FONT_SIZE_SMALL};letter-spacing:0.1em;"
+        f"text-transform:uppercase;color:{INK_MUTED};white-space:nowrap;"
+        f'">',
+        escape(reference),
+        "</span>",
         "</div>",
-        # Rule two: title and rosette side by side.
+        # Heavy rule: the spine every page hangs from.
+        '<div style="'
+        f"border-top:3px solid {INK};margin-top:{SPACING['sm']};"
+        f'"></div>',
+        # Title block, flush left, with the grid mark at the right.
         '<div style="'
         f"display:flex;align-items:flex-start;"
         f"justify-content:space-between;gap:{SPACING['lg']};"
-        f'margin-top:{SPACING["md"]};'
+        f"padding-top:{SPACING['lg']};"
         f'">',
         '<div style="flex:1;min-width:0;">',
         '<h1 style="'
         f"font-family:{FONT_HEADINGS_INLINE};font-weight:{WEIGHT_BOLD};"
-        f"font-size:32px;line-height:1.15;letter-spacing:-0.015em;"
+        f"font-size:36px;line-height:1.08;letter-spacing:-0.025em;"
         f"color:{INK};margin:0 0 {SPACING['sm']};"
         f'">',
         escape(title),
         "</h1>",
         '<p style="'
         f"color:{INK_MUTED};font-size:{FONT_SIZE_BASE};"
-        f"line-height:{LINE_HEIGHT};margin:0;"
-        f'max-width:62ch;"'
+        f"line-height:{LINE_HEIGHT};margin:0;max-width:58ch;"
         f'">',
         escape(subtitle),
         "</p>",
         "</div>",
-        rosette,
+        mark,
         "</div>",
-        microtext(),
+        meta_rule(tuple(meta_items)),
         "</header>",
     ]
     return "".join(parts)
@@ -362,6 +343,7 @@ def consensus_status(
         f'margin-bottom:{SPACING["md"]};">'
         '<div style="'
         f"background:{header_bg};color:{header_fg};"
+        f"border:1px solid {header_accent};"
         f"border-radius:{RADIUS};padding:{SPACING['sm']} {SPACING['md']};"
         f"font-weight:{WEIGHT_MEDIUM};margin-bottom:{SPACING['sm']};"
         f'">'

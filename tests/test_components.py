@@ -217,15 +217,15 @@ def test_masthead_escapes_content():
     assert "&lt;img" in html
 
 
-def test_masthead_engraves_rosette_and_serial():
-    """Security print: guilloche, serial and microtext on every screen."""
+def test_masthead_sets_grid_mark_and_serial():
+    """Every screen opens with the grid mark and traces to its seed."""
     html = masthead(
         title="T", subtitle="S", reference="R", seed=42
     )
-    assert "<svg" in html  # guilloche rosette
-    assert "<polyline" in html
+    assert "<svg" in html  # modular grid mark
+    assert "<rect" in html
     assert "MONETA/P2/00042" in html  # serial traces the screenshot
-    assert "moneta-microtext" in html  # microprinting rule
+    assert "moneta-meta" in html  # tracked caption line
 
 
 def test_masthead_without_seed_omits_serial():
