@@ -4,3 +4,8 @@ primaryColor = "#E30613"
 backgroundColor = "#FFFFFF"
 secondaryBackgroundColor = "#F2F2F2"
 textColor = "#111111"
+
+[client]
+# Minimal toolbar: the report carries its own masthead, so the
+# framework's deploy control is not part of the page's identity.
+toolbarMode = "minimal"
