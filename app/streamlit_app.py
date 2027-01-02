@@ -102,7 +102,8 @@ st.markdown(
     '<div class="moneta-banner" style="'
     f"background:{theme.STATE_PRO_RATA.bg};"
     f"color:{theme.STATE_PRO_RATA.fg};"
-    f"border:1px solid {theme.STATE_PRO_RATA.accent};"
+    f"border:1px solid {theme.INK};"
+    f"border-left:4px solid {theme.ACCENT};"
     f"border-radius:{theme.RADIUS};"
     f"padding:{theme.SPACING['md']} {theme.SPACING['lg']};"
     f"font-size:{theme.FONT_SIZE_SMALL};"
