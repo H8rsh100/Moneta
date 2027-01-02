@@ -23,12 +23,15 @@ def render(scenario: Scenario, ctx: AppContext) -> None:
         f"across {len(report.attributions)} verified claim(s).**"
     )
 
+    # Column headers are kept short: the table measures its columns from
+    # their content, and a long header pushes the ledger into a
+    # sideways scroll. The claimant cards below carry the full wording.
     table_rows = [
         {
             "Claimant": a.claimant,
             "Claimed": inr(a.disputed_paise),
-            "Held on complaint": inr(a.hold_paise),
-            "Suggested share": inr(a.share_paise),
+            "Held": inr(a.hold_paise),
+            "Share": inr(a.share_paise),
             "SOP label": a.label,
         }
         for a in report.attributions
