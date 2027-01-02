@@ -28,7 +28,7 @@ LAYER_TITLES = {
     3: "Layer 3: Cash-out",
 }
 
-CASHOUT_EDGE = "#64748B"  # outflow of the pool: neutral slate, no victim
+CASHOUT_EDGE = "#8A8A8A"  # outflow of the pool: neutral grey, no victim
 NODE_SIZE = {"victim": 24, "mule": 24, "pool": 38, "cashout": 24}
 
 

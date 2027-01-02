@@ -16,7 +16,7 @@ from theme import (
     SURFACE,
 )
 
-BEFORE_SLATE = "#94A3B8"  # prior allocation: neutral, recedes visually
+BEFORE_SLATE = "#A6A6A6"  # prior allocation: neutral, recedes visually
 _DELTA_UP_TEXT = "▲"
 _DELTA_DOWN_TEXT = "▼"
 _DELTA_FLAT_TEXT = "="
@@ -102,7 +102,7 @@ def build_share_comparison(result: RecomputeResult) -> go.Figure:
         yaxis={
             "title": {"text": "Suggested share (₹)"},
             "showticklabels": False,
-            "gridcolor": "#E6DCC9",
+            "gridcolor": "#E6E6E6",
             "zeroline": False,
             "fixedrange": True,
         },
