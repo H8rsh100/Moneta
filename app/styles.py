@@ -70,10 +70,10 @@ def css() -> str:
 
 /* Page: paper white, one grotesque, tight display setting.
    Side margins are pulled in from the framework default so the report
-   body keeps its measure on a small laptop; the grid is the point. */
-[data-testid="stMainBlockContainer"] {{
-    background: {PAPER};
-}}
+   body keeps its measure on a small laptop; the grid is the point.
+   No background is set on the block container: the ghost numeral is a
+   negative-z pseudo-element of stMain, and any in-flow background
+   painted over it would hide the numeral completely. */
 @media (min-width: 901px) {{
     [data-testid="stMainBlockContainer"] {{
         padding-left: {SPACING["3xl"]};
@@ -106,10 +106,23 @@ def css() -> str:
     font-size: {FONT_SIZE_SMALL};
 }}
 
+/* stMain forms the stacking context the ghost numeral paints in. The
+   app shell is a positioned, opaque layer: without this it paints after
+   a negative-z child of the root context and erases the numeral, while
+   lifting the numeral above the content would put it on top of the text
+   it is meant to sit behind. */
+[data-testid="stMain"] {{
+    position: relative;
+    z-index: 0;
+}}
+
 /* Section numeral: an oversized ghost figure at the right edge, the
-   International Style's habit of letting a number carry the page. */
+   International Style's habit of letting a number carry the page. Each
+   view marks its own panel, and :has() reads that marker through the
+   panel's hidden state, so the numeral always names the section the
+   reader is actually in. */
 [data-testid="stMain"]::before {{
-    content: "02";
+    content: "01";
     position: fixed;
     top: 44%;
     right: 20px;
@@ -122,6 +135,18 @@ def css() -> str:
     pointer-events: none;
     z-index: -1;
 }}
+[data-testid="stMain"]:has(
+    [role="tabpanel"]:not([hidden]) .moneta-section[data-section="02"]
+)::before {{ content: "02"; }}
+[data-testid="stMain"]:has(
+    [role="tabpanel"]:not([hidden]) .moneta-section[data-section="03"]
+)::before {{ content: "03"; }}
+[data-testid="stMain"]:has(
+    [role="tabpanel"]:not([hidden]) .moneta-section[data-section="04"]
+)::before {{ content: "04"; }}
+[data-testid="stMain"]:has(
+    [role="tabpanel"]:not([hidden]) .moneta-section[data-section="05"]
+)::before {{ content: "05"; }}
 
 /* Navigation: tracked capitals hanging from a black rule, the active
    tab struck in signal red where it meets the rule. The strip wraps
@@ -284,6 +309,61 @@ def css() -> str:
     .moneta-figure-value {{
         font-size: 26px !important;
     }}
+}}
+
+/* Contents block: the report's opening index, with a leader rule from
+   each section to the figure it owns. */
+.moneta-index {{
+    border-top: 2px solid {INK};
+    border-radius: {RADIUS};
+    margin: 0 0 {SPACING["xl"]};
+    padding-top: {SPACING["sm"]};
+}}
+.moneta-index-title {{
+    color: {INK_MUTED};
+    font-size: 11px;
+    font-weight: {WEIGHT_BOLD};
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    margin-bottom: {SPACING["xs"]};
+}}
+.moneta-index-list {{
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}}
+.moneta-index-item {{
+    display: flex;
+    align-items: baseline;
+    gap: {SPACING["sm"]};
+    padding: {SPACING["xs"]} 0;
+    font-size: {FONT_SIZE_SMALL};
+}}
+.moneta-index-num {{
+    flex: 0 0 auto;
+    width: 26px;
+    font-family: {FONT_MONO};
+    font-feature-settings: {FONT_FEATURES};
+    color: {ACCENT};
+}}
+.moneta-index-label {{
+    flex: 0 0 auto;
+    color: {INK};
+    font-weight: {WEIGHT_MEDIUM};
+    white-space: nowrap;
+}}
+.moneta-index-leader {{
+    flex: 1 1 auto;
+    min-width: 24px;
+    border-bottom: 1px dotted {BORDER};
+    transform: translateY(-4px);
+}}
+.moneta-index-figure {{
+    flex: 0 0 auto;
+    color: {INK_MUTED};
+    font-family: {FONT_MONO};
+    font-feature-settings: {FONT_FEATURES};
+    white-space: nowrap;
 }}
 
 /* Result cards: hairline separation, flat, a faint field on hover */

@@ -124,6 +124,51 @@ def masthead(title: str, subtitle: str, reference: str,
     return "".join(parts)
 
 
+def section_marker(number: str) -> str:
+    """An invisible marker naming the section a view belongs to.
+
+    The stylesheet reads it through ``:has()`` to set the ghost numeral
+    behind the page to the section the reader is actually in. The marker
+    itself never renders.
+    """
+    if len(number) != 2 or not number.isdigit():
+        raise ValueError("section number must be two digits, e.g. '03'")
+    return (
+        f'<span class="moneta-section" data-section="{number}" hidden>'
+        "</span>"
+    )
+
+
+def section_index(items: tuple[tuple[str, str, str], ...]) -> str:
+    """The contents block: section number, title, leader dots, headline.
+
+    Set as a report's opening index rather than a dashboard's nav: the
+    leader rule carries the eye from the section to the figure it owns.
+    Numbers are two digits, titles and headlines are HTML-escaped.
+    """
+    if not items:
+        raise ValueError("a contents block needs at least one entry")
+    rows = []
+    for number, title, headline in items:
+        if len(number) != 2 or not number.isdigit():
+            raise ValueError("section number must be two digits")
+        rows.append(
+            '<li class="moneta-index-item">'
+            f'<span class="moneta-index-num">{escape(number)}</span>'
+            f'<span class="moneta-index-label">{escape(title)}</span>'
+            '<span class="moneta-index-leader" aria-hidden="true"></span>'
+            f'<span class="moneta-index-figure">{escape(headline)}</span>'
+            "</li>"
+        )
+    return (
+        '<nav class="moneta-index" aria-label="Contents">'
+        '<div class="moneta-index-title">Contents</div>'
+        '<ol class="moneta-index-list">'
+        + "".join(rows)
+        + "</ol></nav>"
+    )
+
+
 def headline_metrics(items: tuple[tuple[str, str, int], ...]) -> str:
     """A strip of headline figures, each hanging from its own heavy rule.
 

@@ -89,12 +89,54 @@ def test_navigation_wraps_rather_than_scrolling():
     assert "overflow: visible" in css
 
 
+def test_section_numerals_follow_the_active_tab():
+    """The ghost numeral is read from the marker of the visible panel."""
+    assert 'content: "01"' in css
+    assert ':has(' in css
+    assert '[role="tabpanel"]:not([hidden])' in css
+    for number in ("02", "03", "04", "05"):
+        assert f'.moneta-section[data-section="{number}"]' in css
+        assert f'content: "{number}"' in css
+
+
+def test_contents_block_carries_a_leader_rule():
+    """The index leads the eye from each section to its figure."""
+    assert ".moneta-index" in css
+    assert ".moneta-index-leader" in css
+    assert "border-bottom: 1px dotted" in css
+    assert ".moneta-index-figure" in css
+
+
 def test_report_body_keeps_its_measure_on_a_small_laptop():
     """Side margins pull in from the framework default above 900px."""
     assert '[data-testid="stMainBlockContainer"]' in css
     start = css.index("@media (min-width: 901px)")
     block = css[start : css.index("}", css.index("}", start) + 1)]
     assert "padding-left: 48px" in block
+
+
+def test_ghost_numeral_has_a_stacking_context_to_paint_in():
+    """The app shell is positioned and opaque; stMain must own the layer.
+
+    Without its own stacking context the shell paints after the
+    numeral's negative z-index and erases it, and raising the numeral
+    above the content would put it on top of the text it sits behind.
+    """
+    start = css.index('[data-testid="stMain"] {')
+    rule = css[start : css.index("}", start)]
+    assert "position: relative" in rule
+    assert "z-index: 0" in rule
+
+
+def test_container_carries_no_background_that_would_hide_the_numeral():
+    """The ghost numeral is a negative-z pseudo-element of stMain.
+
+    Any in-flow background painted after it would erase the section
+    numeral without a trace.
+    """
+    start = css.index('[data-testid="stMainBlockContainer"]')
+    rule = css[start : css.index("}", start)]
+    assert "background" not in rule
 
 
 def test_no_unescaped_braces_leak_from_f_strings():

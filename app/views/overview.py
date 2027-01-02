@@ -2,7 +2,7 @@
 
 import streamlit as st
 
-from components import headline_metrics, inr, state_chip
+from components import headline_metrics, inr, section_index, state_chip
 from context import AppContext
 from moneta.generator import Scenario
 from theme import (
@@ -60,6 +60,31 @@ def render(scenario: Scenario, ctx: AppContext) -> None:
                     inr(sum(c.claimed_paise for c in scenario.complaints)),
                     3,
                 ),
+            )
+        ),
+        unsafe_allow_html=True,
+    )
+
+    st.markdown(
+        section_index(
+            (
+                (
+                    "01",
+                    "Scenario overview",
+                    f"{inr(scenario.pool_balance_paise)} pool",
+                ),
+                (
+                    "02",
+                    "Transaction trail",
+                    f"{len(scenario.transactions)} transactions",
+                ),
+                (
+                    "03",
+                    "Attribution",
+                    f"{len(scenario.complaints)} claims",
+                ),
+                ("04", "Recompute (late complaint)", "all claims re-run"),
+                ("05", "IO sign-off", "paragraph 11"),
             )
         ),
         unsafe_allow_html=True,

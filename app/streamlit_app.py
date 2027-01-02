@@ -23,7 +23,7 @@ import streamlit as st
 
 import styles
 import theme
-from components import masthead, stamp
+from components import masthead, section_marker, stamp
 from context import AppContext
 from moneta.attribution import Assumption
 from moneta.generator import generate
@@ -127,13 +127,20 @@ tab_overview, tab_trail, tab_attr, tab_recompute, tab_signoff = st.tabs(
     ]
 )
 
+# Each panel carries its own section marker: the stylesheet reads the
+# marker of the visible panel to set the ghost numeral behind the page.
 with tab_overview:
+    st.markdown(section_marker("01"), unsafe_allow_html=True)
     overview.render(scenario, ctx)
 with tab_trail:
+    st.markdown(section_marker("02"), unsafe_allow_html=True)
     trail.render(scenario, ctx)
 with tab_attr:
+    st.markdown(section_marker("03"), unsafe_allow_html=True)
     attribution.render(scenario, ctx)
 with tab_recompute:
+    st.markdown(section_marker("04"), unsafe_allow_html=True)
     recompute.render(scenario, ctx)
 with tab_signoff:
+    st.markdown(section_marker("05"), unsafe_allow_html=True)
     signoff.render(scenario, ctx)

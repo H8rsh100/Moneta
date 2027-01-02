@@ -14,6 +14,8 @@ from components import (
     delta_pill,
     headline_metrics,
     masthead,
+    section_index,
+    section_marker,
     state_chip,
 )
 from moneta.attribution import Attribution
@@ -103,6 +105,46 @@ def test_figure_strip_rejects_an_empty_strip_and_a_bad_span():
         headline_metrics((("Victims", "7", 0),))
     with pytest.raises(ValueError):
         headline_metrics((("Victims", "7", 7),))
+
+
+def test_section_marker_names_the_panel_without_rendering():
+    """The stylesheet reads this marker to set the page's ghost numeral."""
+    html = section_marker("03")
+    assert 'data-section="03"' in html
+    assert "hidden" in html
+    assert "moneta-section" in html
+    with pytest.raises(ValueError):
+        section_marker("3")
+    with pytest.raises(ValueError):
+        section_marker("abc")
+
+
+def test_section_index_is_a_contents_block():
+    html = section_index(
+        (
+            ("01", "Scenario overview", "₹3,76,014.79 pool"),
+            ("02", "Transaction trail", "34 transactions"),
+        )
+    )
+    assert 'class="moneta-index"' in html
+    assert 'aria-label="Contents"' in html
+    assert html.count("moneta-index-item") == 2
+    assert "moneta-index-leader" in html  # the rule from section to figure
+    assert "₹3,76,014.79 pool" in html
+    assert ">01<" in html and ">02<" in html
+
+
+def test_section_index_escapes_its_entries():
+    html = section_index((("01", "<script>alert('x')</script>", "x"),))
+    assert "<script>" not in html
+    assert "&lt;script&gt;" in html
+
+
+def test_section_index_rejects_bad_entries():
+    with pytest.raises(ValueError):
+        section_index(())
+    with pytest.raises(ValueError):
+        section_index((("1", "Title", "figure"),))
 
 
 def _sample_share() -> Attribution:
