@@ -237,11 +237,28 @@ def state_chip(label: str) -> str:
     )
 
 
-def claimant_card(share: Attribution) -> str:
+def copy_button(citation: str) -> str:
+    """A button that carries its citation to the clipboard.
+
+    The citation travels in a ``data-`` attribute; the page controller
+    (one same-origin frame) reads it on click and performs the write,
+    because Streamlit strips inline handlers from rendered HTML. Newlines
+    become character references so the attribute survives sanitisation
+    intact. Text is HTML-escaped.
+    """
+    payload = escape(citation, quote=True).replace("\n", "&#10;")
+    return (
+        '<button type="button" class="moneta-copy" '
+        f'data-moneta-citation="{payload}">Copy citation</button>'
+    )
+
+
+def claimant_card(share: Attribution, citation: str | None = None) -> str:
     """Render one claimant's full result as a card.
 
     The share never appears bare: it sits beside its SOP label chip, above
-    the reason string, with any caveats as visible notes.
+    the reason string, with any caveats as visible notes. When a citation
+    is given, the card closes with the button that copies it into the MRM.
     """
     tokens = state_for_label(share.label)
     note_html = "".join(
@@ -285,7 +302,8 @@ def claimant_card(share: Attribution) -> str:
         f"{escape(share.reason)}"
         "</div>"
         f"{note_html}"
-        "</div>"
+        + (copy_button(citation) if citation else "")
+        + "</div>"
     )
 
 

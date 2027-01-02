@@ -14,6 +14,7 @@ from components import (
     delta_pill,
     headline_metrics,
     masthead,
+    copy_button,
     section_index,
     section_marker,
     state_chip,
@@ -145,6 +146,32 @@ def test_section_index_rejects_bad_entries():
         section_index(())
     with pytest.raises(ValueError):
         section_index((("1", "Title", "figure"),))
+
+
+def test_copy_button_carries_its_citation_for_the_controller():
+    """The controller reads the data attribute; newlines must survive
+    sanitisation as character references."""
+    html = copy_button("MONETA CITATION\nClaimant: VICTIM-01")
+    assert 'class="moneta-copy"' in html
+    assert 'type="button"' in html
+    assert "data-moneta-citation=" in html
+    assert "&#10;" in html
+    assert "\n" not in html.split("data-moneta-citation=")[1].split(">")[0]
+
+
+def test_copy_button_escapes_markup_in_the_citation():
+    html = copy_button('Reason: "x" & <y>')
+    payload = html.split('data-moneta-citation="')[1].split('"')[0]
+    assert "&quot;" in payload
+    assert "&amp;" in payload
+    assert "&lt;y&gt;" in payload
+
+
+def test_claimant_card_closes_with_a_copy_button_only_when_cited():
+    share = _sample_share()
+    assert "moneta-copy" not in claimant_card(share)
+    assert "moneta-copy" in claimant_card(share, citation="MONETA CITATION")
+    assert claimant_card(share).endswith("</div>")
 
 
 def _sample_share() -> Attribution:

@@ -20,11 +20,13 @@ for _path in (APP_DIR, SRC_DIR):
         sys.path.insert(0, str(_path))
 
 import streamlit as st
+import streamlit.components.v1 as components
 
 import styles
 import theme
 from components import masthead, section_marker, stamp
 from context import AppContext
+from controller import CONTROLLER_HTML
 from moneta.attribution import Assumption
 from moneta.generator import generate
 from views import attribution, overview, recompute, signoff, trail
@@ -144,3 +146,8 @@ with tab_recompute:
 with tab_signoff:
     st.markdown(section_marker("05"), unsafe_allow_html=True)
     signoff.render(scenario, ctx)
+
+# One invisible, same-origin frame listens on the page for copy buttons:
+# Streamlit strips inline handlers, and this frame is the only place a
+# user gesture can reach the clipboard on their behalf.
+components.html(CONTROLLER_HTML, height=1)

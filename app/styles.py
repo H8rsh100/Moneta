@@ -464,6 +464,43 @@ def css() -> str:
     outline-offset: 2px;
 }}
 
+/* Copy citation: a hairline button in tracked capitals; the page
+   controller performs the write and swaps the label to Copied in signal
+   red while the gesture is fresh. */
+.moneta-copy {{
+    background: transparent;
+    border: 1px solid {INK};
+    border-radius: {RADIUS};
+    color: {INK};
+    cursor: pointer;
+    font-family: {FONT_HEADINGS};
+    font-size: 11px;
+    font-weight: {WEIGHT_BOLD};
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 6px 12px;
+    margin-top: {SPACING["sm"]};
+}}
+.moneta-copy:hover {{
+    border-color: {ACCENT};
+    color: {ACCENT};
+}}
+.moneta-copy:focus-visible {{
+    outline: 3px solid {ACCENT};
+    outline-offset: 2px;
+}}
+.moneta-copy[data-state="copied"] {{
+    background: {ACCENT};
+    border-color: {ACCENT};
+    color: #FFFFFF;
+}}
+
+/* The controller frame is a listener, not content: never visible, but
+   kept in the DOM so its script runs. */
+iframe[title="st.iframe"] {{
+    display: none;
+}}
+
 /* Accessibility: honour reduced-motion preferences: no transitions
    for users who have asked the OS for them. */
 @media (prefers-reduced-motion: reduce) {{

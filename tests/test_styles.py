@@ -107,6 +107,21 @@ def test_contents_block_carries_a_leader_rule():
     assert ".moneta-index-figure" in css
 
 
+def test_copy_button_is_a_hairline_control_with_a_copied_state():
+    """The copied state is signalled in signal red, not colour alone:
+    the label itself swaps to Copied."""
+    assert ".moneta-copy" in css
+    assert "cursor: pointer" in css
+    assert '.moneta-copy[data-state="copied"]' in css
+    assert "text-transform: uppercase" in css
+
+
+def test_controller_frame_is_kept_in_the_dom_but_never_shown():
+    """The frame runs the page's copy handling; it is not content."""
+    assert 'iframe[title="st.iframe"]' in css
+    assert "display: none" in css
+
+
 def test_report_body_keeps_its_measure_on_a_small_laptop():
     """Side margins pull in from the framework default above 900px."""
     assert '[data-testid="stMainBlockContainer"]' in css

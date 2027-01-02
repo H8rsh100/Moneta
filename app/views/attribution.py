@@ -3,6 +3,7 @@
 import streamlit as st
 
 from allocation_chart import build_allocation_chart
+from citation import attribution_citation
 from components import assumption_footer, claimant_card, inr
 from context import AppContext
 from moneta.attribution import attribute
@@ -54,7 +55,15 @@ def render(scenario: Scenario, ctx: AppContext) -> None:
     columns = st.columns(2)
     for index, a in enumerate(report.attributions):
         with columns[index % 2]:
-            st.markdown(claimant_card(a), unsafe_allow_html=True)
+            citation = attribution_citation(
+                a,
+                seed=ctx.seed,
+                assumption=ctx.assumption,
+                cap_at_hold=ctx.cap_at_hold,
+            )
+            st.markdown(
+                claimant_card(a, citation=citation), unsafe_allow_html=True
+            )
 
     for note in report.notes:
         st.warning(note)
