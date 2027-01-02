@@ -164,6 +164,11 @@ RADIUS = "0px"
 RADIUS_PILL = "0px"
 BORDER_WIDTH = "1px"
 
+# Layout: the headline figure strip is set on a six-unit grid, so counts
+# can take two units each and money figures three. Money therefore always
+# has the room it needs to print in full.
+FIGURE_GRID_UNITS = 6
+
 
 # WCAG contrast helpers (used by the token test)
 def _srgb_to_linear(channel: int) -> float:

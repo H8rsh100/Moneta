@@ -3,6 +3,8 @@
 import dataclasses
 import re
 
+import pytest
+
 from components import (
     assumption_footer,
     change_card,
@@ -10,6 +12,7 @@ from components import (
     consensus_status,
     decision_pill,
     delta_pill,
+    headline_metrics,
     masthead,
     state_chip,
 )
@@ -59,6 +62,47 @@ def test_chip_escapes_html_in_labels():
     html = state_chip("<script>alert('x')</script>")
     assert "<script>" not in html
     assert "&lt;script&gt;" in html
+
+
+def test_figure_strip_sets_a_six_unit_grid():
+    """Counts and money share one strip; money takes the wider cells."""
+    html = headline_metrics(
+        (
+            ("Victims", "7", 2),
+            ("Pool balance", "₹3,76,014.79", 3),
+        )
+    )
+    assert 'class="moneta-figures"' in html
+    assert html.count('class="moneta-figure"') == 2
+    assert "grid-column:span 2" in html
+    assert "grid-column:span 3" in html
+    assert "₹3,76,014.79" in html  # the figure prints in full
+    assert "Pool balance" in html
+
+
+def test_figure_size_shrinks_as_the_figure_grows():
+    """A count is display scale; a rupee amount never overflows its cell."""
+    counts = headline_metrics((("Victims", "17", 2),))
+    money = headline_metrics((("Pool balance", "₹3,76,014.79", 3),))
+    assert 'font-size:40px' in counts
+    assert 'font-size:28px' in money
+    assert "font-size:40px" not in money
+
+
+def test_figure_strip_escapes_labels_and_values():
+    html = headline_metrics((("<script>", "<img onerror=1>", 2),))
+    assert "<script>" not in html
+    assert "<img" not in html
+    assert "&lt;script&gt;" in html
+
+
+def test_figure_strip_rejects_an_empty_strip_and_a_bad_span():
+    with pytest.raises(ValueError):
+        headline_metrics(())
+    with pytest.raises(ValueError):
+        headline_metrics((("Victims", "7", 0),))
+    with pytest.raises(ValueError):
+        headline_metrics((("Victims", "7", 7),))
 
 
 def _sample_share() -> Attribution:

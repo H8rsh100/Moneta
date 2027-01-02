@@ -2,7 +2,7 @@
 
 import streamlit as st
 
-from components import inr, state_chip
+from components import headline_metrics, inr, state_chip
 from context import AppContext
 from moneta.generator import Scenario
 from theme import (
@@ -46,14 +46,23 @@ def render(scenario: Scenario, ctx: AppContext) -> None:
     states = sorted({c.state for c in scenario.complaints})
     st.markdown(_legend(), unsafe_allow_html=True)
 
-    c1, c2, c3, c4, c5 = st.columns(5)
-    c1.metric("Victims", len(scenario.complaints))
-    c2.metric("States/UTs", len(states))
-    c3.metric("Accounts", len(scenario.accounts))
-    c4.metric("Pool balance", inr(scenario.pool_balance_paise))
-    c5.metric(
-        "Total claimed",
-        inr(sum(c.claimed_paise for c in scenario.complaints)),
+    # Counts take two units of the six-unit grid, money three: a rupee
+    # amount is set at a size that prints in full instead of clipping.
+    st.markdown(
+        headline_metrics(
+            (
+                ("Victims", str(len(scenario.complaints)), 2),
+                ("States/UTs", str(len(states)), 2),
+                ("Accounts", str(len(scenario.accounts)), 2),
+                ("Pool balance", inr(scenario.pool_balance_paise), 3),
+                (
+                    "Total claimed",
+                    inr(sum(c.claimed_paise for c in scenario.complaints)),
+                    3,
+                ),
+            )
+        ),
+        unsafe_allow_html=True,
     )
 
     st.markdown(

@@ -12,6 +12,7 @@ from theme import (
     DELTA_DOWN,
     DELTA_FLAT,
     DELTA_UP,
+    FIGURE_GRID_UNITS,
     FONT_HEADINGS_INLINE,
     FONT_SIZE_BASE,
     FONT_SIZE_SMALL,
@@ -121,6 +122,49 @@ def masthead(title: str, subtitle: str, reference: str,
         "</header>",
     ]
     return "".join(parts)
+
+
+def headline_metrics(items: tuple[tuple[str, str, int], ...]) -> str:
+    """A strip of headline figures, each hanging from its own heavy rule.
+
+    Counts and money share one row but not one scale: a two-digit count
+    is set large, a twelve-character rupee figure is set smaller, so a
+    figure is never truncated. ``span`` divides a six-unit grid, so three
+    counts take two units each and two money figures take three each.
+    Labels and values are HTML-escaped.
+    """
+    if not items:
+        raise ValueError("a figure strip needs at least one figure")
+    cells = []
+    for label, value, span in items:
+        if not 1 <= span <= FIGURE_GRID_UNITS:
+            raise ValueError(f"span must be within the "
+                             f"{FIGURE_GRID_UNITS}-unit grid")
+        cells.append(
+            '<div class="moneta-figure" style="'
+            f"grid-column:span {span};"
+            '">'
+            f'<div class="moneta-figure-label">{escape(label)}</div>'
+            f'<div class="moneta-figure-value" '
+            f'style="font-size:{_figure_size(value)}px;">'
+            f"{escape(value)}</div>"
+            "</div>"
+        )
+    return '<div class="moneta-figures">' + "".join(cells) + "</div>"
+
+
+def _figure_size(value: str) -> int:
+    """Point size for a figure, chosen by its length.
+
+    Set so the longest amount the engine can print fits the cell it is
+    given: a count is display scale, a rupee amount is headline scale.
+    """
+    length = len(value)
+    if length <= 3:
+        return 40
+    if length <= 8:
+        return 32
+    return 28
 
 
 def state_chip(label: str) -> str:
