@@ -1,31 +1,32 @@
 """Design tokens for the Moneta interface.
 
-Palette concept: an official case dossier. Warm manila page stock for the
-page, oxide-black ink for text, oxblood for authority, and a crimson
-stamp colour for standing notices. The three semantic state colours map
-to the SOP's own vocabulary (reasonably attributed / commingled ->
-pro-rata / disputed). Every foreground/background pair is validated for
-WCAG AA contrast by ``tests/test_theme.py``.
+Palette concept: Swiss Report, after the International Typographic Style.
+Paper white stock, near-black ink, and exactly one signal red, arranged
+on a strict grid with hairline rules and square corners. The three
+semantic state colours map to the SOP's own vocabulary (reasonably
+attributed / commingled -> pro-rata / disputed) and are separated by
+visual mass rather than a rainbow: grey fill, red-tinted outline, solid
+black. Every foreground/background pair is validated for WCAG AA contrast
+by ``tests/test_theme.py``.
 """
 
 from dataclasses import dataclass
 
 # Colour: neutrals
-INK = "#1C1917"  # primary text: oxide black
-INK_MUTED = "#57534E"  # secondary text: warm stone
-PAPER = "#F3EDE3"  # page stock: manila
-SURFACE = "#FBF8F2"  # raised card: fresh sheet
-SIDEBAR = "#EAE1D2"  # folder stock: darker manila
-BORDER = "#D6CBB8"  # hairline: aged edge
+INK = "#111111"  # primary text: near-black
+INK_MUTED = "#5F5F5F"  # secondary text: mid grey
+PAPER = "#FFFFFF"  # page stock: paper white
+SURFACE = "#FFFFFF"  # panel: white, separated by hairlines
+SIDEBAR = "#F2F2F2"  # controls: light grey field
+BORDER = "#D9D9D9"  # hairline rule
 
 # Colour: brand
-ACCENT = "#7C2D12"  # oxblood: links, focus, primary actions
-ACCENT_SOFT = "#F0E1D2"  # oxblood wash
+ACCENT = "#E30613"  # signal red: the single accent
+ACCENT_SOFT = "#FDEDED"  # signal red wash, for hover only
 
-# Colour: stamp crimson, for standing notices
-STAMP = "#9F1239"
-
-# Colour: semantic states (SOP vocabulary)
+# Colour: semantic states (SOP vocabulary). Mass, not hue: a grey fill
+# reads as settled, a red-bordered outline as shared, a solid black fill
+# as contested.
 @dataclass(frozen=True)
 class StateTokens:
     """Colour pair for one attribution state, plus its display label."""
@@ -40,25 +41,25 @@ class StateTokens:
 STATE_ATTRIBUTED = StateTokens(
     key="attributed",
     label="Reasonably attributed",
-    fg="#14532D",
-    bg="#DCFCE7",
-    accent="#15803D",
+    fg="#111111",
+    bg="#EFEFEF",
+    accent="#111111",
 )
 
 STATE_PRO_RATA = StateTokens(
     key="pro-rata",
     label="Commingled - pro-rata",
-    fg="#78350F",
-    bg="#FEF3C7",
-    accent="#B45309",
+    fg="#111111",
+    bg="#FFFFFF",
+    accent="#E30613",
 )
 
 STATE_DISPUTED = StateTokens(
     key="disputed",
     label="Disputed",
-    fg="#7F1D1D",
-    bg="#FEE2E2",
-    accent="#B91C1C",
+    fg="#FFFFFF",
+    bg="#111111",
+    accent="#E30613",
 )
 
 # Engine labels (moneta.attribution) -> state tokens. Unknown labels fall
@@ -68,10 +69,11 @@ STATE_BY_ENGINE_LABEL: dict[str, StateTokens] = {
     "commingled - pro-rata": STATE_PRO_RATA,
 }
 
-# Delta direction tokens for recomputed shares.
-DELTA_UP = StateTokens(key="delta-up", label="Increase", fg="#14532D", bg="#DCFCE7", accent="#15803D")
-DELTA_DOWN = StateTokens(key="delta-down", label="Decrease", fg="#7F1D1D", bg="#FEE2E2", accent="#B91C1C")
-DELTA_FLAT = StateTokens(key="delta-flat", label="Unchanged", fg="#334155", bg="#F1F5F9", accent="#64748B")
+# Delta direction tokens for recomputed shares. An increase settles into
+# grey, a decrease takes the signal red, no change stays unfilled.
+DELTA_UP = StateTokens(key="delta-up", label="Increase", fg="#111111", bg="#EFEFEF", accent="#111111")
+DELTA_DOWN = StateTokens(key="delta-down", label="Decrease", fg="#FFFFFF", bg="#E30613", accent="#111111")
+DELTA_FLAT = StateTokens(key="delta-flat", label="Unchanged", fg="#5F5F5F", bg="#FFFFFF", accent="#8A8A8A")
 
 
 def _normalise(label: str) -> str:
@@ -94,10 +96,10 @@ def state_for_label(label: str) -> StateTokens:
     return STATE_BY_ENGINE_LABEL.get(_normalise(label), STATE_DISPUTED)
 
 
-# Categorical palette for victim money routes in the trail graph. Each
-# colour is dark enough (>= 3:1 against paper) to read as a line, and the
-# sequence is distinguishable under the common colour-vision deficiencies
-# by alternating hue and lightness.
+# Categorical palette for victim money routes in the trail graph. This is
+# the one place a wider palette is justified: eight money routes must be
+# told apart at a glance, and the sequence alternates hue and lightness
+# so it survives the common colour-vision deficiencies.
 ROUTE_PALETTE: tuple[str, ...] = (
     "#1E3A8A",  # navy
     "#B45309",  # amber
@@ -109,44 +111,46 @@ ROUTE_PALETTE: tuple[str, ...] = (
     "#9F1239",  # crimson
 )
 
-# Node colours by account kind, for the trail graph.
+# Node colours by account kind, for the trail graph. Kept to the report
+# palette: ink for victims, ochre for mules, signal red for the pool,
+# grey for cash-out.
 NODE_COLOURS: dict[str, str] = {
-    "victim": "#1E3A8A",
-    "mule": "#B45309",
-    "pool": "#B91C1C",
-    "cashout": "#64748B",
+    "victim": "#111111",
+    "mule": "#8A6D1F",
+    "pool": "#E30613",
+    "cashout": "#7A7A7A",
 }
 
-# Typography: Source Serif 4 for headings (the authority of a printed
-# order), Source Sans 3 for text, IBM Plex Mono for figures so money
-# columns align as in a ledger. Fallbacks are real installed faces.
-FONT_STACK = '"Source Sans 3", "Segoe UI", system-ui, sans-serif'
-FONT_HEADINGS = '"Source Serif 4", "Georgia", "Times New Roman", serif'
+# Typography: Archivo, a grotesque cut for headlines, carries the whole
+# interface as one family at different weights, as the International
+# Style intends. IBM Plex Mono is reserved for the file serial, where a
+# machine-set code should look machine-set. Fallbacks are real installed
+# faces.
+FONT_STACK = '"Archivo", "Helvetica Neue", Helvetica, Arial, sans-serif'
+FONT_HEADINGS = '"Archivo", "Helvetica Neue", Helvetica, Arial, sans-serif'
 FONT_MONO = '"IBM Plex Mono", "Cascadia Mono", "Consolas", monospace'
-# Single-quoted variants for inline style="..." attributes, where a
+# Single-quoted variant for inline style="..." attributes, where a
 # double quote inside the value would terminate the attribute early.
-FONT_STACK_INLINE = FONT_STACK.replace('"', "'")
 FONT_HEADINGS_INLINE = FONT_HEADINGS.replace('"', "'")
-FONT_MONO_INLINE = FONT_MONO.replace('"', "'")
 FONT_SIZE_BASE = "16px"
 FONT_SIZE_SMALL = "13.5px"
 LINE_HEIGHT = "1.6"
 WEIGHT_REGULAR = "400"
 WEIGHT_MEDIUM = "500"
-WEIGHT_BOLD = "650"
+WEIGHT_BOLD = "700"
 # Money and other figures: lining tabular numerals so columns align.
 FONT_FEATURES = '"tnum" 1, "lnum" 1'
 
 # Web-font stylesheet (Google Fonts, display=swap so text never hides).
 FONT_IMPORT_URL = (
     "https://fonts.googleapis.com/css2?"
-    "family=IBM+Plex+Mono:wght@500;600"
-    "&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400"
-    "&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700"
+    "family=Archivo:wght@400;500;600;700"
+    "&family=IBM+Plex+Mono:wght@500;600"
     "&display=swap"
 )
 
-# Spacing & shape
+# Spacing & shape. The International Style sets its grid in generous
+# units and refuses rounded corners, so both radii are zero.
 SPACING = {
     "xs": "4px",
     "sm": "8px",
@@ -154,9 +158,10 @@ SPACING = {
     "lg": "16px",
     "xl": "24px",
     "2xl": "32px",
+    "3xl": "48px",
 }
-RADIUS = "8px"
-RADIUS_PILL = "999px"
+RADIUS = "0px"
+RADIUS_PILL = "0px"
 BORDER_WIDTH = "1px"
 
 

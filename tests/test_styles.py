@@ -35,13 +35,20 @@ def test_web_fonts_are_imported_first():
     import_at = body.index("@import")
     root_at = body.index(":root")
     assert import_at < root_at
-    assert "Source+Serif+4" in body
-    assert "Source+Sans+3" in body
+    assert "Archivo" in body
+    assert "IBM+Plex+Mono" in body
 
 
-def test_headings_use_the_serif_family():
+def test_headings_use_the_grotesque_family():
+    """Headings are set in the same grotesque as the body, heavier."""
     assert ".stApp h1, .stApp h2, .stApp h3" in css
-    assert '"Source Serif 4"' in css
+    assert '"Archivo"' in css
+
+
+def test_corners_are_square_and_shadows_absent():
+    """The International Style refuses rounded corners and soft shadows."""
+    assert "--radius: 0px" in css
+    assert "box-shadow" not in css
 
 
 def test_figures_use_tabular_numerals():

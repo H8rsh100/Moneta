@@ -1,10 +1,12 @@
 """Token-driven stylesheet for the Moneta interface.
 
-Dossier treatment: manila page stock, folder tabs for navigation, a
-crimson stamp for standing notices, monospaced ledger figures, and a
-perforated sidebar edge. Built entirely from :mod:`theme` tokens so the
-palette has exactly one source of truth. Inject once at application
-start with :func:`inject`.
+Swiss Report treatment: paper white stock, near-black ink, one signal
+red, a strict grid of hairline rules and square corners throughout.
+Navigation is tracked capitals on a black rule rather than chrome, tables
+carry a solid black header band, and figures are set in the same
+grotesque with tabular numerals. Built entirely from :mod:`theme` tokens
+so the palette has exactly one source of truth. Inject once at
+application start with :func:`inject`.
 """
 
 import streamlit as st
@@ -29,7 +31,6 @@ from theme import (
     RADIUS_PILL,
     SIDEBAR,
     SPACING,
-    STAMP,
     STATE_ATTRIBUTED,
     STATE_DISPUTED,
     STATE_PRO_RATA,
@@ -54,7 +55,6 @@ def css() -> str:
     --border: {BORDER};
     --accent: {ACCENT};
     --accent-soft: {ACCENT_SOFT};
-    --stamp: {STAMP};
     --radius: {RADIUS};
     --space-sm: {SPACING["sm"]};
     --space-md: {SPACING["md"]};
@@ -67,7 +67,7 @@ def css() -> str:
     --state-disputed-fg: {STATE_DISPUTED.fg};
 }}
 
-/* Page stock */
+/* Page: paper white, one grotesque, tight display setting */
 .stApp {{
     font-family: {FONT_STACK};
     font-size: {FONT_SIZE_BASE};
@@ -83,7 +83,8 @@ def css() -> str:
     color: {INK};
     font-family: {FONT_HEADINGS};
     font-weight: {WEIGHT_BOLD};
-    letter-spacing: -0.01em;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
 }}
 .stApp p, .stApp li {{
     color: {INK};
@@ -93,61 +94,64 @@ def css() -> str:
     font-size: {FONT_SIZE_SMALL};
 }}
 
-/* Watermark: a faint vertical file stamp on the page stock */
+/* Section numeral: an oversized ghost figure at the right edge, the
+   International Style's habit of letting a number carry the page. */
 [data-testid="stMain"]::before {{
-    content: "PROCESS 2";
+    content: "02";
     position: fixed;
-    top: 140px;
-    right: 18px;
-    writing-mode: vertical-rl;
-    font-family: {FONT_MONO};
-    font-size: 88px;
-    font-weight: 600;
-    letter-spacing: 0.28em;
-    color: rgba(28, 25, 23, 0.045);
+    top: 44%;
+    right: 20px;
+    font-family: {FONT_HEADINGS};
+    font-size: 190px;
+    font-weight: {WEIGHT_BOLD};
+    line-height: 0.78;
+    letter-spacing: -0.06em;
+    color: #F6F6F6;
     pointer-events: none;
     z-index: -1;
 }}
 
-/* Folder tabs: navigation as manila file tabs on a shelf rule */
+/* Navigation: tracked capitals hanging from a black rule, the active
+   tab struck in signal red where it meets the rule. */
 [role="tablist"] {{
-    border-bottom: 2px solid {BORDER};
-    gap: {SPACING["xs"]};
-    padding-left: {SPACING["sm"]};
+    border-bottom: 1px solid {INK};
+    gap: {SPACING["xl"]};
+    padding-left: 0;
 }}
 [role="tab"] {{
     position: relative;
     z-index: 1;
-    margin-bottom: -3px;
-    background: #E7DCC8;
-    border: 1px solid {BORDER};
-    border-bottom: none;
-    border-radius: 6px 6px 0 0;
+    margin-bottom: -1px;
+    background: transparent;
+    border: none;
+    border-bottom: 3px solid transparent;
+    border-radius: {RADIUS};
     color: {INK_MUTED};
     font-weight: {WEIGHT_MEDIUM};
-    font-size: {FONT_SIZE_BASE};
-    padding: {SPACING["sm"]} {SPACING["lg"]};
-    transition: color 120ms ease, background 120ms ease;
+    font-size: {FONT_SIZE_SMALL};
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: {SPACING["sm"]} 0;
+    transition: color 120ms ease, border-color 120ms ease;
 }}
 [role="tab"]:hover {{
     color: {INK};
-    background: #EFE6D6;
+    border-bottom-color: {BORDER};
 }}
 [role="tab"][aria-selected="true"] {{
-    background: {PAPER};
-    color: {ACCENT};
+    color: {INK};
     font-weight: {WEIGHT_BOLD};
-    box-shadow: inset 0 3px 0 {ACCENT};
+    border-bottom-color: {ACCENT};
 }}
 [data-testid="stTabContent"], [role="tabpanel"] {{
-    background: {PAPER};
-    border: 1px solid {BORDER};
-    border-top: none;
-    border-radius: 0 0 {RADIUS} {RADIUS};
-    padding: {SPACING["lg"]};
+    background: transparent;
+    border: none;
+    border-radius: {RADIUS};
+    padding: {SPACING["xl"]} 0 0;
 }}
 
-/* Ledger tables: ruled rows on fresh sheet, mono tabular figures */
+/* Tables: solid black header band with a signal-red rule beneath it,
+   hairline rows, faint zebra for wide rows. */
 [data-testid="stDataFrame"], [data-testid="stTable"] {{
     border: {BORDER_WIDTH} solid {BORDER};
     border-radius: {RADIUS};
@@ -160,18 +164,18 @@ def css() -> str:
 }}
 [data-testid="stDataFrame"] thead tr th,
 [data-testid="stTable"] thead tr th {{
-    background: {ACCENT_SOFT};
-    color: {ACCENT};
-    font-family: {FONT_MONO};
+    background: {INK};
+    color: {SURFACE};
+    font-family: {FONT_STACK};
     font-size: {FONT_SIZE_SMALL};
     font-weight: {WEIGHT_BOLD};
     text-transform: uppercase;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.06em;
     border-bottom: 2px solid {ACCENT};
 }}
 [data-testid="stDataFrame"] tbody tr:nth-child(even),
 [data-testid="stTable"] tbody tr:nth-child(even) {{
-    background: rgba(124, 45, 18, 0.035);
+    background: #FAFAFA;
 }}
 [data-testid="stDataFrame"] tbody tr td,
 [data-testid="stTable"] tbody tr td {{
@@ -183,66 +187,67 @@ def css() -> str:
     background: {ACCENT_SOFT};
 }}
 
-/* Standing notice: crimson rubber stamp */
+/* Standing notice: a solid signal-red block, white tracked capitals */
 .moneta-stamp {{
     display: inline-block;
-    font-family: {FONT_MONO};
-    font-weight: 600;
-    font-size: 12px;
-    letter-spacing: 0.18em;
+    font-family: {FONT_STACK};
+    font-weight: {WEIGHT_BOLD};
+    font-size: 11px;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: {STAMP};
-    border: 2px solid {STAMP};
-    border-radius: 4px;
-    padding: 4px 12px;
-    transform: rotate(-4deg);
-    opacity: 0.92;
+    color: {SURFACE};
+    background: {ACCENT};
+    border-radius: {RADIUS};
+    padding: 5px 10px;
 }}
 
-/* Microprinting rule: banknote texture under the masthead */
-.moneta-microtext {{
+/* Meta rule: the tracked caption line closing the masthead */
+.moneta-meta {{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: {SPACING["sm"]};
     font-family: {FONT_MONO};
-    font-size: 5.5px;
-    line-height: 1;
-    letter-spacing: 0.42em;
+    font-size: 10.5px;
+    letter-spacing: 0.16em;
     text-transform: uppercase;
     color: {INK_MUTED};
-    opacity: 0.55;
-    white-space: nowrap;
-    overflow: hidden;
-    user-select: none;
-    margin-top: {SPACING["md"]};
-    padding-top: {SPACING["xs"]};
     border-top: 1px solid {BORDER};
+    margin-top: {SPACING["lg"]};
+    padding-top: {SPACING["sm"]};
+}}
+.moneta-meta-sep {{
+    color: {ACCENT};
 }}
 
-/* Headline metric cards: ledger plates */
+/* Headline metrics: a heavy rule, then the figure. No box. */
 [data-testid="stMetric"] {{
-    background: {SURFACE};
-    border: {BORDER_WIDTH} solid {BORDER};
+    background: transparent;
+    border: none;
+    border-top: 2px solid {INK};
     border-radius: {RADIUS};
-    padding: {SPACING["md"]} {SPACING["lg"]};
+    padding: {SPACING["md"]} 0 0;
 }}
 [data-testid="stMetricValue"] {{
     color: {INK};
-    font-family: {FONT_MONO};
+    font-family: {FONT_STACK};
     font-feature-settings: {FONT_FEATURES};
     font-weight: {WEIGHT_BOLD};
+    letter-spacing: -0.02em;
 }}
 [data-testid="stMetricLabel"] {{
     color: {INK_MUTED};
     text-transform: uppercase;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.08em;
     font-size: {FONT_SIZE_SMALL};
 }}
 
-/* Result cards: lift on hover to signal they are readable units. */
+/* Result cards: hairline separation, flat, a faint field on hover */
 .moneta-card {{
-    transition: box-shadow 140ms ease, transform 140ms ease;
+    transition: background 140ms ease;
 }}
 .moneta-card:hover {{
-    box-shadow: 0 4px 14px rgba(28, 25, 19, 0.12);
-    transform: translateY(-1px);
+    background: #FAFAFA !important;
 }}
 
 /* Expanders */
@@ -252,34 +257,42 @@ def css() -> str:
     background: {SURFACE};
 }}
 
-/* Buttons: stamped labels */
+/* Buttons: tracked capitals, square, signal red for the primary */
 .stButton > button, .stFormSubmitButton > button {{
-    font-family: {FONT_MONO};
-    font-size: 13px;
+    font-family: {FONT_STACK};
+    font-size: {FONT_SIZE_SMALL};
+    font-weight: {WEIGHT_MEDIUM};
     text-transform: uppercase;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.08em;
     border-radius: {RADIUS};
+    border: {BORDER_WIDTH} solid {INK};
+    transition: background 120ms ease, color 120ms ease;
 }}
 .stButton > button[kind="primary"],
 .stFormSubmitButton > button[kind="primary"] {{
     background: {ACCENT};
     border: {ACCENT};
     color: {SURFACE};
-    font-weight: {WEIGHT_MEDIUM};
+    font-weight: {WEIGHT_BOLD};
 }}
 .stButton > button[kind="secondary"],
 .stFormSubmitButton > button[kind="secondary"] {{
     background: {SURFACE};
-    border: {BORDER_WIDTH} solid {BORDER};
+    border: {BORDER_WIDTH} solid {INK};
     color: {INK};
 }}
+.stButton > button[kind="secondary"]:hover,
+.stFormSubmitButton > button[kind="secondary"]:hover {{
+    background: {INK};
+    color: {SURFACE};
+}}
 
-/* Inputs: written on fresh sheets */
+/* Inputs: written on paper, square, ruled in ink */
 [data-testid="stTextInput"] input,
 [data-testid="stNumberInput"] input,
 [data-testid="stTextArea"] textarea {{
     background: {SURFACE};
-    border: {BORDER_WIDTH} solid {BORDER};
+    border: {BORDER_WIDTH} solid {INK};
     border-radius: {RADIUS};
     color: {INK};
 }}
@@ -288,15 +301,25 @@ def css() -> str:
     color: {INK};
 }}
 
-/* Sidebar: folder stock with a perforated tear edge */
+/* Refuse rounded corners on the controls Streamlit rounds by default */
+[data-testid="stSelectbox"] [role="combobox"],
+[data-testid="stBaseButton"],
+[data-testid="stPopover"] button,
+[data-testid="stCheckbox"] input,
+[data-testid="stRadio"] input {{
+    border-radius: {RADIUS};
+}}
+
+/* Sidebar: light grey field closed by a hairline of ink */
 [data-testid="stSidebar"] {{
     background: {SIDEBAR};
-    border-right: 2px dashed {BORDER};
+    border-right: 1px solid {INK};
 }}
 [data-testid="stSidebar"] h1 {{
     font-family: {FONT_HEADINGS};
-    font-size: 22px;
-    letter-spacing: 0.12em;
+    font-size: 20px;
+    font-weight: {WEIGHT_BOLD};
+    letter-spacing: 0.16em;
     text-transform: uppercase;
     color: {ACCENT};
 }}
